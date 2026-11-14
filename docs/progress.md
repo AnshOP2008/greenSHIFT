@@ -42,3 +42,6 @@ Further improvement: owner withdrawal, notification redaction and a summary-only
 
 
 Latest evidence reconciliation: the SigLIP2 server CPU comparison completed, and its five JSON records were downloaded and matched against server hashes. Detailed-prompt validation macro-F1 0.6177045 did not beat v3 0.6735714; no model promotion or final-test inference occurred. Earlier statements above describing this run as pending are superseded by this verified result. The custom-MIG resolver remains uncommitted and not live-GPU-verified. See zeroshot-probe.md.
+
+
+Scheduler verification follow-up: the custom-MIG resolver passed12 local tests and actual allocated20GB MIG checks, including a memory-guarded CUDA tensor sum8.0. Both scheduler jobs completed with exit0:0; no GPU configuration/cgroups or unrelated jobs were changed. The SigLIP2 comparison remains the completed CPU result; no accuracy experiment was repeated. Current backend/data suite108 checks passed after integration; prior release totals are historical until final packaging is refreshed.

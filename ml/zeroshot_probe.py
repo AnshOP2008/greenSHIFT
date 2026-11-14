@@ -96,11 +96,11 @@ def require_job(device, environ=None, meminfo=None):
     if int(environ.get('SLURM_CPUS_PER_TASK', '0')) < 2:
         raise RuntimeError('Slurm job must allocate at least two CPUs for two threads')
     if device == 'cuda':
-        if not (environ.get('SLURM_JOB_GPUS') or environ.get('SLURM_STEP_GPUS')):
-            raise RuntimeError('Slurm GPU allocation required')
-        if environ.get('CUDA_VISIBLE_DEVICES') in {None, '', '-1', 'NoDevFiles'}:
-            raise RuntimeError('CUDA device visibility disabled')
-        return None
+        from slurm_device import ensure_cuda_assignment
+        try:
+            return ensure_cuda_assignment(environ)
+        except Exception as exc:
+            raise RuntimeError('Slurm GPU allocation could not be verified') from exc
     if device != 'cpu':
         raise ValueError('Unsupported device')
     allocated = int(environ.get('SLURM_MEM_PER_NODE', '0'))
@@ -149,7 +149,9 @@ def main():
     parser.add_argument('--device', choices=['cuda', 'cpu'], default='cuda')
     args = parser.parse_args()
     started = time.monotonic()
-    cpu_available = require_job(args.device)
+    job_context = require_job(args.device)
+    cpu_available = job_context if args.device == 'cpu' else None
+    device_assignment = job_context if args.device == 'cuda' else {'method': 'scheduled-cpu'}
     cache = configure_storage()
     output = Path(args.output).resolve()
     workspace = Path.cwd().resolve()
@@ -210,7 +212,7 @@ def main():
           'contextOnlyV3ValidationMacroF1': REFERENCE, 'differenceFromHistoricalV3': selected['macroF1RepresentedClasses'] - REFERENCE,
           'scope': 'Reused development validation; no independent test or promotion', 'protocolSha256': sha(output / 'protocol.json')})
     write(output / 'runtime.json', {'elapsedSeconds': time.monotonic() - started, 'device': args.device,
-          'scheduledJob': True, 'cpuAvailableRamBytesAtStart': cpu_available, 'gpuMemoryFraction': fraction,
+          'scheduledJob': True, 'deviceAssignment': device_assignment, 'cpuAvailableRamBytesAtStart': cpu_available, 'gpuMemoryFraction': fraction,
           'peakAllocatedBytes': torch.cuda.max_memory_allocated() if args.device == 'cuda' else None,
           'model': MODEL, 'revision': REVISION, 'modelCardSha256': sha(card),
           'downloadHashes': {str(p.relative_to(snapshot)): sha(p) for p in snapshot.rglob('*') if p.is_file()},
