@@ -1,0 +1,4 @@
+path,label,split,item_id
+captures/train/bottle-001.jpg,plastic,train,item-001
+captures/val/cardboard-002.jpg,cardboard,val,item-002
+captures/test/can-003.jpg,metal,test,item-003

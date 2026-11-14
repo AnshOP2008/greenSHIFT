@@ -1,0 +1,56 @@
+# Verification — 14 November 2026 IST
+
+
+## Software checks
+
+The current suite after privacy controls passed **123 checks**: 74 Python API/data/privacy checks, 31 ML/data/probe guard checks and 18 JavaScript checks. Actual Chromium coverage includes private-data export and confirmed clearing in disposable storage, plus 390px/320px privacy dialogs. These tests do not establish model accuracy, production identity or environmental outcomes.
+
+```powershell
+python -m unittest discover -s tests -q
+python -m unittest discover -s ml -p 'test_*.py' -q
+node --check public/app.js
+node --check public/water.js
+node --check public/moderate.js
+node --test tests/frontend.test.cjs tests/water-ui.test.cjs tests/privacy-ui.test.cjs
+```
+
+The API suite uses actual HTTP parsing over in-memory streams and temporary SQLite. Renderer tests use minimal DOM stubs. Alert fixtures are synthetic software tests and are not represented as real warnings.
+
+## Actual browser and network checks
+
+`python scripts/browser-qa.py` uses real Chromium and a temporary app server/database. It exercises image-preview/unavailable fallback, manual guidance, decision-receipt download, activity/export/session isolation, report/evidence/follow/support persistence, moderator review/audit/lock and follower notification, water scenario/methods/brief, national alerts and 390/320px responsive screens. Final machine-readable results, gallery/full-page screenshots and a silent automated walkthrough are in `artifacts/browser-qa` and `artifacts/greenshift-walkthrough.webm`. See `docs/browser-qa.md` for exact scope. Zero uncaught page errors and document horizontal overflow are acceptance checks. Screenshots were visually inspected and layout defects corrected.
+
+Current v3 recording evidence is in `artifacts/final-demo-v3/recording.json` (actual plastic suggestion for the fixed annotated plastic example, no page errors) with receipt and screenshots. `artifacts/greenshift-demo.webm` is the current captioned flagship. It requires explicit material verification and labels disposal as a simulated self-report. One demonstration is not an accuracy evaluation. Earlier `artifacts/browser-ml-confirmed` journeys and `artifacts/final-demo` evidence show v1's wrong-paper prediction and correction; they remain historical records.
+
+`python scripts/check_providers.py` made real outbound requests for Delhi city-centre coordinates. Weather, CAMS, GloFAS, ERA5, Sentinel-2 STAC and Sachet RSS/CAP succeeded; Overpass collection/source lookup was unavailable. See `docs/live-providers.md` and `artifacts/provider-check.json` for timestamps, units, lag and evidence. One successful response is not a coverage or accuracy guarantee.
+
+## Current v3 model evaluation
+
+`models/greenshift-selected/evaluation.json` records 17/31 correct (54.84%), five-represented-class macro-F1 0.45593 and paper 0/3; trash has zero target support. Selection used 29 validation photos, choosing epoch 4 before final testing. See `docs/litter-round-v3.md`. The consumed historical cohorts below are different tests, not evidence of relative improvement.
+
+## Historical v1 model evaluation
+
+Training and evaluation completed on an isolated remote GPU scheduler allocation; model bundles and records are local. 2,527 original images were grouped into 2,513 heuristic duplicate groups. ResNet18 won the frozen validation comparison: macro-F1 0.880981 (epoch 10), versus EfficientNet-B0 0.860661 (epoch 6). Test 505 images: accuracy 0.908911, macro-F1 0.897539; majority accuracy 0.235644. See `models/final-evaluation/frozen-selection.json` and `metrics.json`.
+
+The source-distinct 40 TACO object crops exposed weak transfer: accuracy 0.45, represented-class macro-F1 0.403104, fixed-heuristic coverage 0.70, selective accuracy 0.535714. `artifacts/external-evaluation.json` records all predictions, source counts, hashes and limitations. Physical-item independence, local representativeness, whole-scene detection, contamination/hazard identification and comprehensive unknown rejection are not established. Neither high in-domain accuracy nor retained suggestions justify autonomous disposal decisions.
+
+## Not established
+
+- Independent local-photo recognition accuracy, calibration or unknown-item rejection performance.
+- Physical mobile devices, Safari/Firefox, camera/GPS hardware permissions or a complete WCAG audit.
+- Operational flood/drought predictive skill, real inundation labels, causal source attribution or certified translations.
+- Location-matched/exhaustive official alert delivery, continuously monitored emergency service or push.
+- Verified resident identity, sustained abuse resistance or production hosting readiness.
+- Participant pilot, measured material diversion/emissions savings or verified collection partnerships.
+
+No public deployment or submission occurred. The actual authenticated Devpost fields were inspected read-only; requirements and remaining user decisions are in `docs/requirements.md`.
+
+
+Historical v2 (restricted research): see [measured v2 results and limits](research-round-v2.md). The adapted model reached89.95% on717 RealWaste test images but37.5% on40 fresh external crops; no autonomous-sorting claim is justified. Research weights are excluded from the ordinary submission bundle pending rights review.
+
+
+
+Official alert context update: selected points can be compared with supported geometry actually published in sampled CAP messages; names/geocodes are not geocoded. Current live sample has no usable geometry, so applicability remains unknown. Cached expiry is reassessed and exact sampled update/cancellation references are displayed. This is not exhaustive location-matched delivery or an all-clear service. See alert-context.md for actual evidence and limits.
+
+
+Latest verification (14 November, after alert-context and frozen-feature work):120 software checks passed (72 Python API/data/alerts,31 ML/data/probe guards,17 JavaScript). Actual official-alert browser checks also passed desktop/390px, with11 live messages whose location applicability correctly remained unknown. Frozen DINOv2 probe result is development-only and did not beat v3; see docs/frozen-feature-probe.md from project root. It was not promoted.

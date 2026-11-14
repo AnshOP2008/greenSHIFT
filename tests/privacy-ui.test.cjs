@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const test=require('node:test');
+test('privacy clearing finishes without mutating a replacement dialog',async()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
+  const fn=source.slice(source.indexOf('function browserPrivacy()'),source.indexOf("$('.avatar').onclick"));
+  const nodes=new Map(['#privacy-export','#privacy-clear','#privacy-result','#privacy-confirm'].map(key=>[key,{checked:true,textContent:'',disabled:false}]));
+  const oldResult=nodes.get('#privacy-result'),oldConfirm=nodes.get('#privacy-confirm'),button=nodes.get('#privacy-clear');
+  let resolve,notice='';
+  const pending=new Promise(done=>resolve=done);
+  const sandbox={$:key=>nodes.get(key),modal(){},post:()=>pending,refresh:async()=>{},render(){},toast:message=>notice=message,document:{contains:node=>[...nodes.values()].includes(node)}};
+  vm.createContext(sandbox);vm.runInContext(fn+';browserPrivacy()',sandbox);
+  const operation=button.onclick({target:button});
+  const replacement={textContent:'Other dialog',checked:true};
+  nodes.set('#privacy-result',replacement);nodes.set('#privacy-confirm',replacement);
+  resolve({ok:true});await operation;
+  assert.equal(replacement.textContent,'Other dialog');
+  assert.equal(replacement.checked,true);
+  assert.equal(oldResult.textContent,'');
+  assert.equal(oldConfirm.checked,true);
+  assert.equal(notice,'Private history and preferences cleared.');
+});

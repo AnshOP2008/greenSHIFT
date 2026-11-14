@@ -1,0 +1,12 @@
+data/
+.env
+.venv/
+.venv-ml/
+.venv-training/
+.venv-probe/
+.runtime/
+__pycache__/
+*.pyc
+models/
+artifacts/
+*.zip

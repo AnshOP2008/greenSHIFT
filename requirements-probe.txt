@@ -1,0 +1,9 @@
+# Standalone frozen probe; compatible with the existing CUDA Torch 2.7.1 environment.
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.57.1
+huggingface-hub==0.36.0
+safetensors==0.6.2
+scikit-learn==1.7.2
+numpy==2.2.6
+Pillow==11.3.0

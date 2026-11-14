@@ -1,0 +1,6 @@
+# Bootstrap dependencies. Each completed run records exact installed versions.
+torch==2.7.1
+torchvision==0.22.1
+numpy
+Pillow
+scikit-learn

@@ -1,0 +1,10 @@
+# Optional only. The web application itself uses Python's standard library.
+# Install torch from the official CPU/CUDA index suited to your platform first.
+torch==2.9.0
+torchvision==0.24.0
+transformers==4.57.1
+Pillow==11.3.0
+safetensors==0.6.2
+huggingface-hub==0.36.0
+numpy==2.3.4
+

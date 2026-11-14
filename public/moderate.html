@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Review desk · greenSHIFT</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/moderate.css"></head>
+<body><header><a href="/">↗ greenSHIFT</a><span>LOCAL REVIEW DESK</span></header><main>
+<h1>Close the loop with evidence.</h1><p>Review community reports, record your reasoning, and keep a traceable decision history. A review is not official confirmation or a finding of illegality.</p>
+<section id="access"><h2>Moderator access</h2><p>Use the credential configured by the server operator. It stays in this page’s memory and is cleared when you lock or reload. Never include it in screenshots.</p><form id="login"><label for="token">Moderator credential</label><input id="token" type="password" autocomplete="off" required><button>Open review queue</button></form></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="desk" hidden><div class="toolbar"><label>Filter status <select id="filter"><option value="">All reports</option><option>reported</option><option>under-review</option><option>corroborated</option><option>resolved</option><option>disputed</option><option>duplicate</option></select></label><button id="refresh">Refresh</button><button id="lock">Lock desk</button></div><p id="scope"></p><div id="reports"></div><h2>Decision history</h2><p>Latest 100 server-recorded decisions. Shared moderator credentials do not identify an individual reviewer.</p><div id="audit"></div></section>
+</main><script src="/moderate.js" defer></script></body></html>
