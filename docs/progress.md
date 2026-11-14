@@ -39,3 +39,6 @@ No public deployment, paid service, source upload, contact to authorities/others
 
 
 Further improvement: owner withdrawal, notification redaction and a summary-only private report endpoint now close a public-content privacy gap. Feed refresh preserves filters. A separately pinned SigLIP2 development comparison is prepared with scheduler/storage/resource guards and pure tests, but has not downloaded weights or run inference. Fresh remote access requires secure interactive authentication; no password is stored in commands or project files. See report-withdrawal.md and zeroshot-probe.md.
+
+
+Latest evidence reconciliation: the SigLIP2 server CPU comparison completed, and its five JSON records were downloaded and matched against server hashes. Detailed-prompt validation macro-F1 0.6177045 did not beat v3 0.6735714; no model promotion or final-test inference occurred. Earlier statements above describing this run as pending are superseded by this verified result. The custom-MIG resolver remains uncommitted and not live-GPU-verified. See zeroshot-probe.md.

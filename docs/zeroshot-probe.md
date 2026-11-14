@@ -1,6 +1,8 @@
-# SigLIP2 zero-shot development comparison (prepared, not executed)
+# SigLIP2 zero-shot development comparison (completed on server CPU)
 
-This is a prepared, bounded experiment. No model weights have been downloaded, no image inference has run, and there is no SigLIP2 accuracy result or app promotion. Execution remains pending secure remote authentication and a scheduled server allocation. Do not execute the probe on the laptop.
+The comparison completed on a scheduled server CPU allocation (two threads,8GiB reservation), with Slurm accounting reporting COMPLETED and exit0:0. All five downloaded JSON records matched server SHA256 hashes. Detailed prompts scored validation macro-F1 **0.6177045177045176**, below v3's **0.6735714285714286** on the same reused29-photo validation cohort. The existing app model remains unchanged. No final test inference or promotion occurred. Runtime including weight download was253.23seconds. Records are in `models/zeroshot-probe-cpu-v1`.
+
+The uncommitted custom-MIG resolver is separate experimental infrastructure: its12 local parser/guard tests pass, but it has not been verified in a live allocated GPU job. The completed CPU run used the earlier guarded script, not that unfinished integration.
 
 The candidate is Google's `google/siglip2-base-patch16-224`, pinned to full commit `75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2`, resolved using the public [Hugging Face model API](https://huggingface.co/api/models/google/siglip2-base-patch16-224). The official [model card](https://huggingface.co/google/siglip2-base-patch16-224/blob/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/README.md) declares Apache-2.0 and zero-shot image classification as an intended use. Attribution: Google, Tschannen et al., [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](https://arxiv.org/abs/2502.14786). Pretraining overlap with these development photos has not been independently established.
 
