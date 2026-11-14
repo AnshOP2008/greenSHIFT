@@ -22,7 +22,7 @@ A bounded Commons audit did not yield a balanced new benchmark. A prospective Bo
 
 ## Verification and delivery
 
-Current software checks:150 passing (96 Python API/data/privacy/rewards,31 ML/data/probe guards,23 JavaScript). Real Chromium covered11 journey groups, plus eleven community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
+Current software checks:167 passing (113 Python API/data/privacy/rewards,31 ML/data/probe guards,23 JavaScript). Real Chromium covered11 journey groups, plus eleven community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
 
 A release verifier extracts the actual packaged source and selected weights, starts an isolated server, performs real inference, manual guidance, reports and confirmed private-history clearing. Its SHA-bound sidecar is artifacts/release-verification.json. It uses already installed declared ML dependencies; a clean dependency installation and public deployment are not established by it.
 
@@ -38,7 +38,7 @@ The Devpost story, required-field answers, gallery, icon/thumbnail, captioned ac
 No public deployment, paid service, source upload, contact to authorities/others, or hackathon submission has occurred. The full goal remains active. Historical checkpoint prose is preserved separately in artifacts/progress-history-before-consolidation.md; run/evaluation artifacts are authoritative.
 
 
-Further improvement: owner withdrawal, notification redaction and a summary-only private report endpoint now close a public-content privacy gap. Feed refresh preserves filters. A separately pinned SigLIP2 development comparison is prepared with scheduler/storage/resource guards and pure tests, but has not downloaded weights or run inference. Fresh remote access requires secure interactive authentication; no password is stored in commands or project files. See report-withdrawal.md and zeroshot-probe.md.
+Further improvement: owner withdrawal, notification redaction and a summary-only private report endpoint close a public-content privacy gap. Feed refresh preserves filters. SigLIP2 completed on scheduled server CPU and did not beat v3; the custom-MIG resolver subsequently passed local and live allocation/CUDA checks. No model was promoted. See report-withdrawal.md and zeroshot-probe.md.
 
 
 Latest evidence reconciliation: the SigLIP2 server CPU comparison completed, and its five JSON records were downloaded and matched against server hashes. Detailed-prompt validation macro-F1 0.6177045 did not beat v3 0.6735714; no model promotion or final-test inference occurred. Earlier statements above describing this run as pending are superseded by this verified result. The custom-MIG resolver remains uncommitted and not live-GPU-verified. See zeroshot-probe.md.

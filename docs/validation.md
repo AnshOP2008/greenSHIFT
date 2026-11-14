@@ -3,7 +3,7 @@
 
 ## Software checks
 
-The current suite after community/profile participation and privacy improvements passed **150 checks**: 96 Python API/data/privacy/reward checks, 31 ML/data/probe guard checks and 23 JavaScript checks. Reward checks cover concurrent daily caps, transaction rollback, session isolation, duplicate reports/photos/disposal/evidence, unavailable classification and single lifetime resolution rewards. These software checks do not establish model accuracy, production identity or environmental outcomes.
+The current suite after community/profile participation and privacy improvements passed **167 checks**: 113 Python API/data/privacy/reward checks, 31 ML/data/probe guard checks and 23 JavaScript checks. Reward checks cover concurrent daily caps, transaction rollback, session isolation, duplicate reports/photos/disposal/evidence, unavailable classification and single lifetime resolution rewards. These software checks do not establish model accuracy, production identity or environmental outcomes.
 
 ```powershell
 python -m unittest discover -s tests -q
@@ -74,3 +74,6 @@ Secondary light-theme text now uses#627467 (4.98:1 on white and4.63:1 on the pag
 
 
 Owner-report withdrawal now requires explicit browser confirmation, hides the public report/thread, redacts linked notification text, and blocks future mutations. Original authored records remain in the ownership-filtered export; protected review retains the thread. A summary-only private endpoint avoids repeated image transfers. Migration, ownership, idempotence and reward retention are covered by three HTTP/SQLite tests. Eleven refreshed participation/privacy browser groups include confirmed withdrawal, protected moderator read-only retention and feed-refresh filter persistence. Current flagship video focuses on the main participation journey; withdrawal is demonstrated by the updated walkthrough and actual browser screenshots, not claimed as a video scene.
+
+
+Release reconciliation:113 Python backend/data tests,31 ML/data tests and23 JavaScript tests pass (167 total). Additional coverage includes custom-MIG allocation guards, partial Overpass response rejection and explicit manual mixed/special-care routes. Real390px Chromium exercised both new manual routes. The completed SigLIP2 development comparison and live scheduler/CUDA checks are documented separately; neither changes deployed model accuracy.
