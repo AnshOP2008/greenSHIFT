@@ -191,10 +191,12 @@ test('scan evidence labels represented classes and distinguishes disabled infere
   const network=delayedNetwork();
   const {loadModelEvidence,elements}=loadRenderers({},network.fetch);
   const pending=loadModelEvidence();
-  network.pending[0].respond({enabled:false,evaluations:[{kind:'source-distinct external',n:40,accuracy:.45,macroF1RepresentedClasses:.403,representedClasses:5}]});
+  network.pending[0].respond({enabled:false,evaluations:[{kind:'source-distinct external',n:40,accuracy:.45,macroF1RepresentedClasses:.403,representedClasses:5},{kind:'whole-photo convenience holdout',n:100,accuracy:.49,macroF1RepresentedClasses:.50046,representedClasses:5}]});
   await pending;
   const text=elements.get('#model-evidence').textContent;
   assert.match(text,/source-distinct external: n=40, accuracy 45.0%, macro F1 0.403 across 5 represented classes/);
+  assert.match(text,/whole-photo convenience holdout: n=100, accuracy 49.0%/);
+  assert.match(text,/not browser-prepared uploads/);
   assert.match(text,/inference disabled/);
   assert.match(text,/Not a correctness probability/);
 });

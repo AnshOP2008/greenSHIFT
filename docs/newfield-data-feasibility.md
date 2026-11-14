@@ -1,5 +1,7 @@
 # New field data feasibility — 14 November 2026
 
+This is the initial feasibility record. The subsequent pinned Bower audit and100-photo evaluation are now complete; see [phone evaluation](phone-evaluation.md) for measured results and limits. Initial-stage statements below describe what was known before that follow-up.
+
 ## Decision
 
 **Bower waste annotations is the best next bounded inspection candidate.** Its creator explicitly licenses the dataset work under MIT and supplies consumer phone images with separate material labels. It can support a new external phone-image evaluation after provenance, duplication and label checks. It cannot currently support a claimed photographer-grouped or temporal holdout: the documented schema lacks photographer, capture date and site. No dataset has been downloaded or admitted to training/test here, and no accuracy claim follows from this research.

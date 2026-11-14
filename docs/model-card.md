@@ -11,6 +11,12 @@ The 29-photo validation cohort selected adapted epoch 4 (macro-F1 0.673571 versu
 
 Current checkpoint SHA-256: `9467d86426b38de2cb27455257c02e4a4895121411914387c97aeb6cfe3f617f`. See `docs/litter-round-v3.md`, `models/litter-v3-final`, and `artifacts/benchmark-v3/manifest-attribution.json`. Test results did not choose the checkpoint. The different historical test sets below cannot establish an improvement comparison.
 
+## Newly consumed whole-phone-photo test
+
+The same frozen v3 weights scored **49/100 (49%)**, versus **20%** balanced majority-class accuracy, on a restricted five-material Bower packaging convenience sample. Macro-F1 across five represented classes: **0.50046**. Recall: cardboard40%, glass55%, metal65%, paper45%, plastic40%. One unsupported trash prediction is retained in the six-column confusion matrix. The fixed ambiguity heuristic flagged19/100;45/81 unflagged predictions were correct (55.56%). This does not justify automated disposal or a reliable correctness filter.
+
+Source revision, image hashes, amended plan, deterministic reserve order and agent visual eligibility decisions were frozen before the one-time inference. No model or threshold changed afterward. No source photographs were used for training. The original whole-image bytes were evaluated; these differ from browser JPEG preparation. Historical overlap could be checked for244 local images, while6114 prior referenced pixels were unavailable. Physical-item, photographer, location, temporal independence and upstream pretraining overlap are not established. Creator labels were not physically audited; this is not an Indian resident pilot or population-representative accuracy. See [full evidence and reproduction](phone-evaluation.md). Runtime exposes only checkpoint-bound minimal metrics from `phone-evaluation.json`; raw predictions remain separate evidence.
+
 ## Historical v1 training design
 
 The primary route trains original six-class classifiers from generic ImageNet weights, comparing ResNet18 and EfficientNet-B0. No waste checkpoint pretrained on the complete TrashNet dataset initializes these candidates. Original TrashNet resized data is pinned to commit `c536e5eeb7399d1a8912118e7447f8493c9d3413`; the preparation script records its archive SHA-256 and MIT source license. It prepared 2,527 images in 2,513 heuristic duplicate groups. AppleDouble resource forks in the archive are metadata and excluded; corrupt actual images still fail validation.

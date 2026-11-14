@@ -7,13 +7,13 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORIES = ("public", "docs", "ml", "tests", "scripts")
-ROOT_FILES = ("README.md", ".gitignore", ".env.example", "server.py", "hydro.py", "alerts.py", "alert_context.py", "waste_model.py", "requirements-ml.txt", "requirements-training.txt", "requirements-inference.txt")
+ROOT_FILES = ("README.md", ".gitignore", ".env.example", "server.py", "engagement.py", "hydro.py", "alerts.py", "alert_context.py", "waste_model.py", "requirements-ml.txt", "requirements-training.txt", "requirements-inference.txt")
 
 
 def package(destination):
     target = Path(destination).resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
-    files = [ROOT / name for name in (*ROOT_FILES, "requirements-probe.txt", "LICENSE") if (ROOT / name).is_file()]
+    files = [ROOT / name for name in (*ROOT_FILES, "requirements-probe.txt", "requirements-qa.txt", "requirements-benchmark.txt", "LICENSE") if (ROOT / name).is_file()]
     for directory in DIRECTORIES:
         files.extend(p for p in (ROOT / directory).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix not in {".pyc", ".zip"})
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:

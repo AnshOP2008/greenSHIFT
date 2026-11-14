@@ -3,7 +3,7 @@
 
 ## Software checks
 
-The current suite after privacy controls passed **123 checks**: 74 Python API/data/privacy checks, 31 ML/data/probe guard checks and 18 JavaScript checks. Actual Chromium coverage includes private-data export and confirmed clearing in disposable storage, plus 390px/320px privacy dialogs. These tests do not establish model accuracy, production identity or environmental outcomes.
+The current suite after community/profile participation and privacy improvements passed **137 checks**: 84 Python API/data/privacy/reward checks, 31 ML/data/probe guard checks and 22 JavaScript checks. Reward checks cover concurrent daily caps, transaction rollback, session isolation, duplicate reports/photos/disposal/evidence, unavailable classification and single lifetime resolution rewards. These software checks do not establish model accuracy, production identity or environmental outcomes.
 
 ```powershell
 python -m unittest discover -s tests -q
@@ -11,7 +11,8 @@ python -m unittest discover -s ml -p 'test_*.py' -q
 node --check public/app.js
 node --check public/water.js
 node --check public/moderate.js
-node --test tests/frontend.test.cjs tests/water-ui.test.cjs tests/privacy-ui.test.cjs
+node --check public/engagement.js
+node --test tests/frontend.test.cjs tests/water-ui.test.cjs tests/privacy-ui.test.cjs tests/engagement-ui.test.cjs
 ```
 
 The API suite uses actual HTTP parsing over in-memory streams and temporary SQLite. Renderer tests use minimal DOM stubs. Alert fixtures are synthetic software tests and are not represented as real warnings.
@@ -53,4 +54,20 @@ Historical v2 (restricted research): see [measured v2 results and limits](resear
 Official alert context update: selected points can be compared with supported geometry actually published in sampled CAP messages; names/geocodes are not geocoded. Current live sample has no usable geometry, so applicability remains unknown. Cached expiry is reassessed and exact sampled update/cancellation references are displayed. This is not exhaustive location-matched delivery or an all-clear service. See alert-context.md for actual evidence and limits.
 
 
-Latest verification (14 November, after alert-context and frozen-feature work):120 software checks passed (72 Python API/data/alerts,31 ML/data/probe guards,17 JavaScript). Actual official-alert browser checks also passed desktop/390px, with11 live messages whose location applicability correctly remained unknown. Frozen DINOv2 probe result is development-only and did not beat v3; see docs/frozen-feature-probe.md from project root. It was not promoted.
+Historical verification before the community/profile refresh (14 November, after alert-context and frozen-feature work):120 software checks passed (72 Python API/data/alerts,31 ML/data/probe guards,17 JavaScript). Actual official-alert browser checks also passed desktop/390px, with11 live messages whose location applicability correctly remained unknown. Frozen DINOv2 probe result is development-only and did not beat v3; see docs/frozen-feature-probe.md from project root. It was not promoted.
+
+
+## Community/profile release verification
+
+`python scripts/browser-engagement-qa.py` passed eight actual Chromium journey groups with disposable SQLite: labelled synthetic-photo report and enlargement, support/follow without XP, own/other evidence rewards, self-reported disposal and duplicate replay, moderator timelines and once-only resolution, profile/reload/session isolation, rules/privacy download and clearing, and metadata-safe image preparation. A 2400×1440 fixture carrying innocuous EXIF Artist metadata became a stored 1600×960 JPEG without that tag or marker. This does not hide visible private details or sanitize direct API uploads.
+
+Desktop, dark, 390px and 320px screenshots are in `artifacts/browser-engagement-qa`; the two `gallery-desktop-*` PNGs are actual 1440×960 viewport captures. All eight groups passed with no uncaught page errors or horizontal overflow. The full existing browser suite also passed eleven groups after the upload change. The rules dialog close control is keyboard focusable and Escape closes it; this is not a complete accessibility audit.
+
+The selected weights were exercised again through the sanitized browser upload path on desktop/mobile in `artifacts/browser-engagement-ml-sanitized`; actual predictions and attributed input records are in results.json. This repeats an integration example, not a fresh accuracy evaluation. The updated captioned demo includes the actual photo-led community feed and an 11-XP profile (scan1, simulated self-report5, fictional report5), plus moderation and water context. Synthetic reports and illustrations are explicitly labelled.
+
+
+## New independent phone-photo test (frozen v3)
+
+The selected checkpoint scored49/100 (49%) on a newly frozen, balanced five-material Bower whole-original-photo convenience sample; majority baseline20%, macro-F1 across the five represented classes0.50046. Agent visual review excluded ambiguous/multiple/unsupported items before freezing and inference. No model or threshold was changed. Original bytes differ from the browser JPEG-prepared upload path. Only244 locally available prior images could be checked for pixel overlap;6114 historical manifest references lacked local pixels. This is not an Indian user pilot, physical-material audit or production accuracy. Full provenance, timings, failures and per-class results are in `docs/phone-evaluation.md` and the hash-bound artifact records. The31-photo TACO crop result remains a separate historical evaluation of the same weights.
+
+Secondary light-theme text now uses#627467 (4.98:1 on white and4.63:1 on the page background), and dark-mode growth icons, progress tracks, selected support state and earned symbols have separate contrasting colors. Screenshots were checked; these targeted improvements are not a full WCAG audit.

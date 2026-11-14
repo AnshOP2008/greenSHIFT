@@ -66,6 +66,7 @@ def main():
             checks.append('extracted source serves UI and health on loopback')
             status=call('/api/model-status')
             assert status['enabled'] and status['evaluations']
+            assert any(e['kind']=='whole-photo convenience holdout' and e['n']==100 and e['accuracy']==.49 for e in status['evaluations'])
             expected=json.loads((project/'models/greenshift-selected/evaluation.json').read_text())
             assert status['evaluations'][0]['n']==expected['test']['n']
             checks.append('packaged selected checkpoint matches its evaluation record')
@@ -77,19 +78,51 @@ def main():
             assert hashlib.sha256(image).hexdigest()==example['sha256']
             result=call('/api/classify',{'image':'data:image/jpeg;base64,'+base64.b64encode(image).decode()})
             assert result['available'] and result['needsClarification']
-            # The browser, not the classify endpoint, records successful scans.
+            assert result['reward']['points']==1
+            # The browser records scan history; classification owns scan rewards.
             assert call('/api/activity',{'type':'scan','title':'DEMO release inference','details':'Actual attributed image inference in disposable release verification; no environmental outcome.'})['ok']
             checks.append('actual packaged weights perform inference on an attributed photo; no accuracy claim')
             report=call('/api/reports',{'title':'DEMO release smoke check','description':'Fictional isolated test record, no real incident.','category':'blocked-drain','lat':0,'lon':0})['report']
             assert report['mine'] and any(row['id']==report['id'] for row in call('/api/reports')['reports'])
             checks.append('packaged reports persist in isolated SQLite and remain browser scoped')
+            progress=call('/api/progress')
+            assert progress['total_points']==6 and progress['counts']['scan']==1 and progress['counts']['report']==1
+            assert call('/api/progress/rules')['actions']['report']['daily_cap']==2
+            checks.append('packaged participation ledger, challenge rules and private progress work')
             exported=call('/api/privacy/export')
             assert any(row['id']==report['id'] for row in exported['reports']) and exported['activity']
             assert call('/api/privacy/clear-private',{'confirmation':'CLEAR MY PRIVATE HISTORY'})['ok']
             after=call('/api/privacy/export')
             assert after['activity']==[] and after['notifications']==[]
             assert after['reports']==exported['reports']
+            assert after['recognition']==exported['recognition']
+            assert call('/api/progress')['total_points']==6
             checks.append('packaged privacy export/confirmed clearing preserves owned contributions')
+            # Exercise the actual extracted JS/CSS, not only HTTP contracts.
+            from playwright.sync_api import sync_playwright, expect
+            browser_errors=[]
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch()
+                page=browser.new_page(viewport={'width':1440,'height':960})
+                page.on('pageerror',lambda error:browser_errors.append(str(error)))
+                page.goto(url+'/#profile')
+                expect(page.locator('.progress-card')).to_contain_text('0 XP')
+                expect(page.locator('#profile-privacy')).to_be_visible()
+                page.locator('[data-action="reward-rules"]').click()
+                expect(page.locator('#modal-content')).to_contain_text('Daily limits reset at midnight UTC')
+                page.keyboard.press('Escape')
+                expect(page.locator('#modal')).not_to_be_visible()
+                output=ROOT/'artifacts/release-browser';output.mkdir(exist_ok=True)
+                page.screenshot(path=str(output/'desktop-profile.png'))
+                page.set_viewport_size({'width':320,'height':844})
+                page.screenshot(path=str(output/'mobile-profile.png'),full_page=True)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                page.goto(url+'/#disposal')
+                expect(page.locator('#main')).to_contain_text('Official e-waste directories (India)')
+                assert page.locator('a[href="https://www.tnpcb.gov.in/eWaste.php"]').count()==1
+                browser.close()
+            assert not browser_errors,browser_errors
+            checks.append('real Chromium renders extracted participation UI, rules dialog and 320px layout without page errors/overflow; official directory links included')
         finally:
             process.terminate()
             try:process.wait(timeout=10)

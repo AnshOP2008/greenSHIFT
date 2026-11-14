@@ -107,7 +107,7 @@ def run():
                 expect(page.locator('.report-card')).to_contain_text('DEMO: blocked drain')
                 initially_following = 'Following' in page.locator('[data-action="follow"]').inner_text()
                 page.locator('[data-action="follow"]').click()
-                expect(page.locator('[data-action="follow"]')).to_contain_text('Follow updates' if initially_following else 'Following')
+                expect(page.locator('[data-action="follow"]')).to_contain_text('Follow' if initially_following else 'Following')
                 if initially_following:
                     page.locator('[data-action="follow"]').click()
                     expect(page.locator('[data-action="follow"]')).to_contain_text('Following')
@@ -161,6 +161,7 @@ def run():
                 before_private = context.request.get(url+'/api/privacy/export').json()
                 cookie_before = next(c['value'] for c in context.cookies() if c['name']=='greenshift_session')
                 page.locator('.avatar').click()
+                page.locator('#profile-privacy').click()
                 expect(page.locator('#privacy-clear')).to_be_disabled()
                 with page.expect_download() as private_download:
                     page.locator('#privacy-export').click()
@@ -195,6 +196,7 @@ def run():
                             page.locator('[data-water-tab="scenario"]').click()
                         shot(f'mobile-{width}-{view}')
                     page.locator('.avatar').click()
+                    page.locator('#profile-privacy').click()
                     expect(page.locator('#privacy-export')).to_be_visible()
                     expect(page.locator('#privacy-clear')).to_be_disabled()
                     shot(f'mobile-{width}-privacy')

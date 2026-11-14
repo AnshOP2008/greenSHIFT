@@ -21,8 +21,10 @@ authentication, or production security.
 Requests and responses use JSON. Browser requests must be same-origin.
 Mutation bodies are capped at 7 MiB; attached JPEG/PNG/WebP data URLs are
 limited to 5 MiB decoded and checked for matching file signatures. The server
-does not strip metadata or perform malware scanning; prefer the browser's
-image-resizing pipeline before attachment and do not submit sensitive images.
+does not strip metadata or perform malware scanning. The browser decodes and
+re-encodes uploads as JPEG, with a maximum 1600-pixel edge, removing original
+embedded metadata. This does not conceal visible faces, addresses or landmarks;
+direct API clients must handle their own image privacy. Do not submit sensitive images.
 Render report text as text, never unsanitized HTML.
 
 | Method | Path | Purpose |
@@ -38,6 +40,8 @@ Render report text as text, never unsanitized HTML.
 | GET/POST | `/api/notifications` | List own updates / mark own notification(s) read |
 | GET/POST | `/api/preferences` | Persist notification radius, categories, grouping, and optional location |
 | GET/POST | `/api/activity` | List own history / record scan or self-reported disposal |
+| GET | `/api/progress` | Own points, level, badges and capped UTC-daily challenges |
+| GET | `/api/progress/rules` | Published participation rules and levels |
 | POST | `/api/classify` | Optional local image inference; explicit unavailable fallback |
 | POST | `/api/guidance` | National sorting baseline by manually selected material |
 | GET | `/api/environment?lat=…&lon=…` | Weather, modeled air quality, river discharge context |

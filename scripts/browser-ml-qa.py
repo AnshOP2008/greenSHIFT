@@ -109,7 +109,8 @@ def main():
                     (output/f"{name}-decision-receipt.json").write_text(json.dumps(receipt, indent=2))
                     # Explicit manual confirmation/correction before a simulated
                     # disposal action; source annotation is used as the choice.
-                    page.locator('details summary').click()
+                    page.locator('#correct-material').click()
+                    expect(page.locator('#manual-material-options')).to_have_attribute('open','')
                     page.locator('#manual-material').select_option(example['label'])
                     page.locator('#manual-guide').click()
                     expect(page.locator('#scan-result')).to_contain_text('USER-SELECTED MATERIAL')

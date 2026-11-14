@@ -68,3 +68,6 @@ Current implementation: manual waste guidance, action history/export, persistent
 
 
 Official alert context update: selected points can be compared with supported geometry actually published in sampled CAP messages; names/geocodes are not geocoded. Current live sample has no usable geometry, so applicability remains unknown. Cached expiry is reassessed and exact sampled update/cancellation references are displayed. This is not exhaustive location-matched delivery or an all-clear service. See alert-context.md for actual evidence and limits.
+
+
+Final product refresh: photo-led community cards, public review timelines, private participation points/levels/badges/challenges, published duplicate/cap rules, metadata-safe browser image preparation and retained-ledger privacy controls are connected and browser-tested. A new restricted100-photo original whole-phone evaluation scored49% versus20% majority baseline; five-class macro-F1 0.50046. No user pilot or autonomous-disposal claim follows. Current review artifacts and remaining user-only decisions are in release-review.md. The form was not modified by this refresh.

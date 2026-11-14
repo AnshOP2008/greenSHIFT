@@ -2,13 +2,15 @@
 
 ## Current application
 
-The local Python/SQLite app provides photo material suggestions, explicit material verification, manual contamination-aware guidance, sourced decision receipts, private activity/export, community reports/evidence/concerns/support/following, in-app notifications and a credential-protected moderation desk with decision history. Browser-scoped privacy export and explicitly confirmed clearing of private activity/inbox/preferences preserve contributions and ownership. Anonymous cookies are not verified people.
+The local Python/SQLite app provides photo material suggestions, explicit material verification, manual contamination-aware guidance, sourced decision receipts, private activity/export, community reports/evidence/concerns/support/following, in-app notifications and a credential-protected moderation desk with decision history. The photo-led social feed now includes enlarging photos and public status timelines; a private profile provides capped, deduplicated participation XP, levels, badges and UTC-daily challenges. Browser-scoped privacy export and explicitly confirmed clearing of private activity/inbox/preferences preserve contributions and ownership. Clearing private history retains the disclosed minimal reward ledger. Browser photo uploads are resized and re-encoded without original embedded metadata; visible private details remain the uploader’s responsibility. Anonymous cookies are not verified people.
 
 Environmental breadth is preserved: weather, modeled US AQI, mapped source exploration, Sentinel-2 catalogue discovery, modeled river outlook, seasonal 30/90-day rainfall comparison, hypothetical scenario lab, English/Hindi research briefs and official Sachet RSS/CAP messages. Supported published geometry can be compared with a selected point, but the live sample lacks usable geometry and correctly shows unknown applicability. Expiry is reassessed and exact sampled update references are shown. None of this is an operational flood/drought predictor, causal pollution attribution, raster change detection, exhaustive local warning service or authority delivery.
 
 Disposal lookup remains a real external gap. Existing and additional documented Overpass endpoints did not return usable data; certificate checks were kept enabled. The app shows unavailable status and a selected-area map link, never invented facilities or collector acceptance. See disposal-connectivity.md and live-providers.md.
 
 ## Model and evidence
+
+A new frozen evaluation of the same weights scored49/100 whole original phone photographs (49%) versus20% balanced-majority baseline; five-class macro-F1 0.50046. This restricted Bower convenience sample was selected through agent visual eligibility review before predictions, with no tuning afterward. It is not a user pilot; original bytes differ from browser preparation and full historical pixel overlap remains unverified. See phone-evaluation.md.
 
 The packaged v3 litter-domain ResNet18 was selected on29 development validation photos before its31-photo test. It scored17/31 (54.84%), five-class macro-F1 0.45593, paper0/3. This small uneven crop cohort does not establish reliable user-photo performance or OOD rejection. Explicit verification and manual correction remain essential.
 
@@ -20,7 +22,7 @@ A bounded Commons audit did not yield a balanced new benchmark. A prospective Bo
 
 ## Verification and delivery
 
-Current software checks:123 passing (74 Python API/data/privacy,31 ML/data/probe guards,18 JavaScript). Real Chromium covered11 journey groups, plus actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
+Current software checks:137 passing (84 Python API/data/privacy/rewards,31 ML/data/probe guards,22 JavaScript). Real Chromium covered11 journey groups, plus eight community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
 
 A release verifier extracts the actual packaged source and selected weights, starts an isolated server, performs real inference, manual guidance, reports and confirmed private-history clearing. Its SHA-bound sidecar is artifacts/release-verification.json. It uses already installed declared ML dependencies; a clean dependency installation and public deployment are not established by it.
 
@@ -28,7 +30,7 @@ The Devpost story, required-field answers, gallery, icon/thumbnail, captioned ac
 
 ## Required work still open
 
-- Representative independent phone-photo evaluation; honest model improvement if new development data supports it.
+- A representative local-user photo study and model improvement using fresh development/final evaluation data; the new100-photo convenience benchmark is completed and consumed, not a representative user pilot.
 - A consented participant pilot, local collector acceptance checks and measured environmental outcomes; none has occurred.
 - Production identity/abuse/retention/hosting work if public write-enabled operation is chosen; the current deployment is local/demo scope.
 - Team identities, eligibility/consent, judge-accessible delivery and explicit publication/submission authorization.

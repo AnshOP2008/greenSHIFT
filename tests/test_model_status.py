@@ -42,6 +42,14 @@ class ModelStatusTest(unittest.TestCase):
         (self.directory / "best_model.pt").write_bytes(b"new model")
         self.assertEqual(waste_model.status()["evaluations"], [])
 
+    def test_phone_evidence_is_bound_to_checkpoint_and_keeps_its_scope(self):
+        self.write("phone-evaluation.json", {"supportedClassMetrics":self.metrics,"checkpointSha256":self.digest,"predictions":["not public"]})
+        result=waste_model.status()["evaluations"]
+        self.assertEqual(result[0]["kind"],"whole-photo convenience holdout")
+        self.assertNotIn("predictions",result[0])
+        (self.directory/"best_model.pt").write_bytes(b"changed model")
+        self.assertEqual(waste_model.status()["evaluations"],[])
+
     def test_missing_malformed_and_invalid_records_are_omitted(self):
         for value in [[], None, {"n":True}, {**self.metrics,"accuracy":float("nan")},
                       {**self.metrics,"perClass":{"glass":{"support":True}}},

@@ -34,3 +34,8 @@ The current v3 media are `artifacts/greenshift-demo.webm` and `artifacts/final-d
 Historical v1 media in `artifacts/browser-ml-confirmed` and `artifacts/final-demo/model-failure.png` show a wrong-paper prediction and manual correction. These preserved records do not describe the current checkpoint.
 
 V3's 149 new TACO photographs have individual CC BY attribution in `artifacts/benchmark-v3/manifest-attribution.json`; split/provenance records are in `data/taco-development-v3`. V3 initializes from v1, never RealWaste-adapted weights. V2 remains restricted research because upstream creator/UCI license declarations conflict; exclude those weights from an ordinary submission package pending rights review. Historical scores belong to their documented checkpoints and cohorts.
+
+
+## Bower whole-phone-photo evaluation
+
+[Bower / Sugi Group AB dataset](https://huggingface.co/datasets/BowerApp/bower-waste-annotations) at pinned revision d76ea26fd69100d6ceac985721e4e1aba2ebc4cd supplies the new100-photo evaluation, not training. The creator card explicitly states MIT for the dataset work. Its exact card and attribution are retained under `artifacts/phone-benchmark-provenance`. Individual photographer releases were not independently verified; no source photos are included in the ordinary bundle. See `docs/phone-evaluation.md` for provenance, exclusions and material limits. The original synthetic drain illustration used in community QA/demo is locally generated and clearly labelled; it is not a real incident photograph.

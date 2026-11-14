@@ -113,7 +113,8 @@ def status() -> dict:
     except OSError:
         return result
     for filename, kind, key in [("evaluation.json", "same-source holdout", "test"),
-                                 ("external-evaluation.json", "source-distinct external", "supportedClassMetrics")]:
+                                 ("external-evaluation.json", "source-distinct external", "supportedClassMetrics"),
+                                 ("phone-evaluation.json", "whole-photo convenience holdout", "supportedClassMetrics")]:
         record = _read_record(directory / filename)
         selection = record.get("frozenSelection")
         recorded_hash = (selection.get("checkpointSha256") if isinstance(selection, dict) else None) if key == "test" else record.get("checkpointSha256")

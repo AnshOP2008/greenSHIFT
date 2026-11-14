@@ -1,0 +1,3 @@
+# Optional local Chromium checks; versions used in the recorded QA environment.
+playwright==1.65.1
+Pillow==12.3.0

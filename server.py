@@ -6,6 +6,7 @@ verified people, and municipal/official integrations are not implied.
 from __future__ import annotations
 
 import base64
+import engagement
 import hashlib
 import hmac
 import http.cookies
@@ -97,6 +98,7 @@ def init_db():
             previous_status TEXT NOT NULL, status TEXT NOT NULL,
             note TEXT NOT NULL, created_at TEXT NOT NULL);
         """)
+        engagement.init_db(db)
         if "kind" not in {row[1] for row in db.execute("PRAGMA table_info(notifications)")}:
             db.execute("ALTER TABLE notifications ADD COLUMN kind TEXT NOT NULL DEFAULT 'update'")
 
@@ -162,6 +164,7 @@ def report_json(db, report_id, user_id):
     item["voted"] = bool(db.execute("SELECT 1 FROM votes WHERE report_id=? AND user_id=?", (report_id, user_id)).fetchone())
     item["following"] = bool(db.execute("SELECT 1 FROM follows WHERE report_id=? AND user_id=?", (report_id, user_id)).fetchone())
     item["evidence"] = [dict(x) for x in db.execute("SELECT id,description,image,created_at FROM evidence WHERE report_id=? ORDER BY created_at", (report_id,))]
+    item["updates"] = [dict(x) for x in db.execute("SELECT previous_status,status,note,created_at FROM moderation_audit WHERE report_id=? ORDER BY created_at,rowid", (report_id,))]
     item["verification"] = "Community report; votes are attention, not verification."
     return item
 
@@ -455,6 +458,10 @@ class Handler(BaseHTTPRequestHandler):
                     lambda: hydro.water_report(environment(lat, lon), fetch_json))
             return {"/api/environment": environment, "/api/disposal": disposal, "/api/sources": source_exploration, "/api/satellite": satellite_scenes}[path](lat, lon)
         with connect() as db:
+            if path == "/api/progress":
+                return engagement.progress(db, uid, now())
+            if path == "/api/progress/rules":
+                return engagement.rules()
             if path == "/api/privacy/export":
                 # Explicit columns and ownership filters: report_json also includes
                 # other contributors' evidence, so must not be used for this export.
@@ -463,6 +470,7 @@ class Handler(BaseHTTPRequestHandler):
                 return {"exported_at": now(), "scope": "This anonymous browser session only; not a verified person or account.",
                         "privacy_notice": "Includes submitted images, coordinates and private history. Store and share carefully.",
                         "activity": own("activity", "id,type,title,details,created_at"),
+                        "recognition": own("reward_events", "kind,points,created_at"),
                         "notifications": own("notifications", "id,report_id,message,created_at,is_read,kind"),
                         "preferences": preferences_json(db, uid),
                         "reports": own("reports", "id,title,description,category,lat,lon,image,created_at,status,status_note"),
@@ -521,6 +529,11 @@ class Handler(BaseHTTPRequestHandler):
                     result["questions"] = ["Does your collector accept this item with its present contamination?"] + result.get("questions", [])
             except Exception:
                 return {"available": False, "status": "unavailable", "error": "Image inference is unavailable. No classification has been invented."}
+            if result.get("available") is True:
+                timestamp = now()
+                key = "classify:"+hashlib.sha256(image).hexdigest()+":"+timestamp[:10]
+                with connect() as db:
+                    result["reward"] = engagement.award(db, uid, "scan", key, timestamp)
             return result
         with connect() as db:
             if path == "/api/privacy/clear-private":
@@ -530,7 +543,7 @@ class Handler(BaseHTTPRequestHandler):
                 for table in ("activity", "notifications", "preferences"):
                     cleared[table] = db.execute(f"DELETE FROM {table} WHERE user_id=?", (uid,)).rowcount
                 return {"ok": True, "cleared": cleared,
-                        "retained": "Reports, evidence, support votes and followed issues remain. Browser ownership cookie is unchanged."}
+                        "retained": "Reports, evidence, support votes, followed issues and the minimal reward ledger remain. Browser ownership cookie is unchanged."}
             if path == "/api/preferences":
                 current = preferences_json(db, uid)
                 radius = data.get("radius_km", current["radius_km"])
@@ -567,10 +580,14 @@ class Handler(BaseHTTPRequestHandler):
                 rid = secrets.token_hex(12)
                 db.execute("INSERT INTO reports(id,user_id,title,description,category,lat,lon,image,created_at) VALUES(?,?,?,?,?,?,?,?,?)", (rid, uid, title, desc, category, lat, lon, image, now()))
                 db.execute("INSERT INTO follows VALUES(?,?)", (rid, uid))
-                return {"report": report_json(db, rid, uid)}
+                timestamp = now()
+                key = "report:"+timestamp[:10]+":"+engagement.fingerprint(title, desc, category, lat, lon, image)
+                reward = engagement.award(db, uid, "report", key, timestamp)
+                return {"report": report_json(db, rid, uid), "reward": reward}
             match = re.fullmatch(r"/api/reports/([a-f0-9]{24})/(vote|follow|evidence|status)", path)
             if match:
                 rid, action = match.groups()
+                reward = {"points": 0, "reason": "not-rewarded"}
                 old = report_json(db, rid, uid)
                 if action in {"vote", "follow"}:
                     table = "votes" if action == "vote" else "follows"
@@ -594,6 +611,7 @@ class Handler(BaseHTTPRequestHandler):
                     if len(old["evidence"]) >= 30:
                         raise APIError("This report has reached the prototype evidence limit.", 409)
                     db.execute("INSERT INTO evidence VALUES(?,?,?,?,?,?)", (secrets.token_hex(12), rid, uid, desc, image, now()))
+                    reward = engagement.award(db, uid, "evidence", "evidence:"+engagement.fingerprint(rid, desc, image), now(), eligible=not old["mine"])
                     notify(db, rid, f'New community evidence on “{old["title"]}”.', uid)
                 else:
                     self.require_moderator()
@@ -603,8 +621,11 @@ class Handler(BaseHTTPRequestHandler):
                     note = clean_text(data.get("note", ""), "Review note", 10, 1000)
                     db.execute("UPDATE reports SET status=?,status_note=? WHERE id=?", (status, note, rid))
                     db.execute("INSERT INTO moderation_audit VALUES(?,?,?,?,?,?)", (secrets.token_hex(12), rid, old["status"], status, note, now()))
+                    if status == "resolved":
+                        owner = db.execute("SELECT user_id FROM reports WHERE id=?", (rid,)).fetchone()[0]
+                        engagement.award(db, owner, "resolution", "resolution:"+rid, now())
                     notify(db, rid, f'“{old["title"]}” changed to {status}: {note}')
-                return {"report": report_json(db, rid, uid)}
+                return {"report": report_json(db, rid, uid), "reward": reward}
             if path == "/api/notifications":
                 if data.get("id"):
                     db.execute("UPDATE notifications SET is_read=1 WHERE id=? AND user_id=?", (str(data["id"]), uid))
@@ -617,9 +638,15 @@ class Handler(BaseHTTPRequestHandler):
                     raise APIError("Activity type must be scan or disposal.")
                 title = clean_text(data.get("title"), "Activity title", 1, 150)
                 details = clean_text(data.get("details", ""), "Activity details", 0, 1000)
+                event_key = data.get("event_key")
+                if event_key is not None and (not isinstance(event_key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,100}", event_key)):
+                    raise APIError("Event key must contain 8–100 letters, digits, underscores or hyphens.")
+                timestamp = now()
+                key = "activity:"+engagement.fingerprint(kind, title, details, timestamp[:10])
+                reward = engagement.award_activity(db, uid, kind, key, event_key, timestamp) if kind == "disposal" else {"points": 0, "reason": "scan-requires-classification"}
                 aid = secrets.token_hex(12)
                 db.execute("INSERT INTO activity VALUES(?,?,?,?,?,?)", (aid, uid, kind, title, details, now()))
-                return {"ok": True, "id": aid, "basis": "self-reported"}
+                return {"ok": True, "id": aid, "basis": "self-reported", "reward": reward}
         raise APIError("Not found.", 404)
 
     def require_moderator(self):
