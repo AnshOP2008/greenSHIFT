@@ -211,3 +211,13 @@ test('scan evidence cannot write into a new scan view after navigation', async (
   assert.equal(old.textContent,'');
   assert.equal(elements.get('#model-evidence').textContent,'New scan');
 });
+
+
+test('missing today is not replaced by tomorrow rainfall',()=>{
+ const {environmentContent}=loadRenderers();
+ const [, , tomorrow]=dates();
+ const html=environmentContent({weather:{data:{daily:{time:[tomorrow],precipitation_sum:[99]}}}});
+ const card=html.slice(html.indexOf('Rainfall today'),html.indexOf('Rainfall today')+200);
+ assert.match(card,/—/);
+ assert.doesNotMatch(card,/>99</);
+});

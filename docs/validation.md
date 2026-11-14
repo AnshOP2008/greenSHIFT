@@ -80,3 +80,6 @@ Release reconciliation:113 Python backend/data tests,31 ML/data tests and23 Java
 
 
 Core-only extracted setup verification: `python scripts/verify-core-release.py` starts the source archive with Python -S (third-party site packages disabled), isolated SQLite and ML disabled. Actual HTTP checks passed for startup, battery/mixed/special-care guidance, empty community, a persisted simulated disposal/reward, and private-history clearing with reward retention. Its source-SHA-bound record is artifacts/core-release-verification.json. This establishes the standard-library core route, not a clean ML installation or public hosting.
+
+
+Environmental display follow-up: a regression test verifies missing current-day precipitation cannot borrow tomorrow’s value for Rainfall today. Non-finite, nonnumeric, negative and duplicate-date rainfall values are rendered unavailable. This targeted renderer fix does not validate forecast accuracy or establish complete-window backend rainfall statistics.
