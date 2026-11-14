@@ -72,3 +72,6 @@ Guidance links to the Ministry of Environment's Solid Waste Management Rules 202
 
 Historical v2 (restricted research): see [measured v2 results and limits](research-round-v2.md). The adapted model reached89.95% on717 RealWaste test images but37.5% on40 fresh external crops; no autonomous-sorting claim is justified. Research weights are excluded from the ordinary submission bundle pending rights review.
 
+
+
+Manual safety-route update: mixed-material items and special-care/unknown hazardous contents now have explicit user-selected guidance routes. They are not new learned classes and no hazard-detection accuracy is claimed. Both require clarification and local collection confirmation; special-care guidance does not route the item into ordinary dry waste. The existing six-class model and checkpoint remain unchanged. Focused tests and an actual390px Chromium manual-guidance journey passed. The national four-stream source was rechecked at the linked PIB release; individual material/collector acceptance remains unverified.

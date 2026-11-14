@@ -16,7 +16,7 @@ from pathlib import Path
 MODEL_ID = "prithivMLmods/Trash-Net"
 MODEL_DIRECTORY = Path(__file__).resolve().parent / "models" / "trash-net"
 LABELS = ("cardboard", "glass", "metal", "paper", "plastic", "trash")
-MANUAL_MATERIALS = list(LABELS) + ["organic", "electronic", "battery", "sanitary", "unknown"]
+MANUAL_MATERIALS = list(LABELS) + ["organic", "electronic", "battery", "sanitary", "mixed", "special-care", "unknown"]
 SOURCES = [
     {"title": "India Ministry of Environment: SWM Rules 2026, four-stream segregation", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246814&lang=1&reg=6"},
     {"title": "CPCB Solid Waste Management portal", "url": "https://swm.cpcb.gov.in/"},
@@ -41,6 +41,8 @@ def guidance(material: str, contaminated: bool = False) -> dict:
         "electronic": ("Separate collection — e-waste", ["Keep electronics out of ordinary mixed waste.", "Use a manufacturer take-back channel or an authorised e-waste collection service; verify acceptance first."]),
         "battery": ("Special care / dedicated battery collection", ["Keep batteries separate from ordinary wet and dry waste.", "Do not puncture, burn, or dismantle batteries. Use an authorised dedicated collection channel."]),
         "sanitary": ("Sanitary waste — separate stream", ["Keep sanitary waste separate from wet, dry, and special care waste.", "Follow your local body's wrapping and collection instructions."]),
+        "mixed": ("Mixed materials — collector confirmation required", ["A single material suggestion cannot describe all components of this item.", "Check each component and local acceptance; do not assume the assembled package is recyclable.", "Only separate components if this can be done safely without handling sharp or hazardous contents."]),
+        "special-care": ("Special care — separate collection route", ["Keep this item separate from ordinary wet and dry waste until its contents and collection route are confirmed.", "Do not puncture, burn, dismantle, or mix unknown chemical or pressurised containers.", "Use the producer's handling information and your local body's designated collection instructions; a photograph cannot establish safe handling."]),
         "trash": ("Needs clarification", ["This broad model label does not establish the correct disposal stream.", "Identify whether the item is wet, dry, sanitary, or special care waste before disposal."]),
         "unknown": ("Needs clarification", ["Do not assume the item is recyclable.", "Identify contents and material or ask your local collector before selecting a disposal stream."]),
     }
@@ -50,7 +52,7 @@ def guidance(material: str, contaminated: bool = False) -> dict:
     return {
         "material": material, "stream": stream, "advice": advice,
         "sources": SOURCES, "localRuleStatus": "National baseline only; local acceptance not verified",
-        "needsClarification": material in {"trash", "unknown"} or contaminated,
+        "needsClarification": material in {"trash", "unknown", "mixed", "special-care"} or contaminated,
     }
 
 
