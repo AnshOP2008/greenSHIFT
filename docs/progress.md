@@ -18,7 +18,11 @@ Historical v1 and restricted v2 records are preserved; their different test sets
 
 A separate DINOv2 frozen-feature development experiment completed on scheduled server CPU resources after a GPU memory guard stopped the first attempt. Its best validation macro-F1 was0.5878 versus v3's0.6736 on the same reused development cohort, so it was not promoted. No final test was inferred in this experiment. See frozen-feature-probe.md.
 
-A bounded Commons audit did not yield a balanced new benchmark. A prospective Bower phone-photo evaluation plan fixes the existing model before examining predictions; dataset schema/rights/overlap and whole-photo eligibility still need inspection. This is not yet a completed benchmark. See newfield-data-feasibility.md and artifacts/phone-evaluation-plan-v1.json.
+A bounded Commons audit did not yield a balanced new benchmark. The subsequent Bower evaluation is completed as described above; its original prospective plans are retained as provenance, not pending work.
+
+The pinned SigLIP2 zero-shot comparison completed on scheduled server CPU: detailed-prompt validation macro-F1 0.61770 did not beat v3 0.67357. A separate frozen-feature SigLIP2 classifier selected on development validation scored 0.75705 there. A predeclared, hash-bound fresh 25-photo paired final comparison then gave both models 15/25 correct; the candidate's five-class macro-F1 0.54610 was below the reference's 0.60253. The candidate was not promoted. This small convenience cohort is now consumed and cannot be used for tuning. See zeroshot-probe.md and fresh25-evaluation.md.
+
+The reviewed custom-MIG resolver passed 12 local tests and two live allocated-device checks, including a guarded CUDA tensor operation. These establish allocation/device handling, not GPU model-training performance. The experiments above ran on scheduled server CPU; no laptop training or unrelated-job changes occurred.
 
 ## Verification and delivery
 
@@ -33,15 +37,13 @@ The Devpost story, required-field answers, gallery, icon/thumbnail, captioned ac
 - A representative local-user photo study and model improvement using fresh development/final evaluation data; the new100-photo convenience benchmark is completed and consumed, not a representative user pilot.
 - A consented participant pilot, local collector acceptance checks and measured environmental outcomes; none has occurred.
 - Production identity/abuse/retention/hosting work if public write-enabled operation is chosen; the current deployment is local/demo scope.
-- Team identities, eligibility/consent, judge-accessible delivery and explicit publication/submission authorization.
+- Team identities, eligibility/consent, authenticated public repository delivery, and explicit hosting/submission authorization. Public source and release publication are authorized; GitHub account authentication is still pending.
 
 No public deployment, paid service, source upload, contact to authorities/others, or hackathon submission has occurred. The full goal remains active. Historical checkpoint prose is preserved separately in artifacts/progress-history-before-consolidation.md; run/evaluation artifacts are authoritative.
 
 
-Further improvement: owner withdrawal, notification redaction and a summary-only private report endpoint close a public-content privacy gap. Feed refresh preserves filters. SigLIP2 completed on scheduled server CPU and did not beat v3; the custom-MIG resolver subsequently passed local and live allocation/CUDA checks. No model was promoted. See report-withdrawal.md and zeroshot-probe.md.
+Further improvement: owner withdrawal, notification redaction and a summary-only private report endpoint close a public-content privacy gap. Feed refresh preserves filters. Mixed packaging and special-care manual routes require clarification. Rainfall summaries reject malformed, duplicate and incomplete calendar-day inputs. SQLite online backup and optional HTTPS Secure cookies are available, without a production-hosting claim. See report-withdrawal.md and deployment.md.
 
 
-Latest evidence reconciliation: the SigLIP2 server CPU comparison completed, and its five JSON records were downloaded and matched against server hashes. Detailed-prompt validation macro-F1 0.6177045 did not beat v3 0.6735714; no model promotion or final-test inference occurred. Earlier statements above describing this run as pending are superseded by this verified result. The custom-MIG resolver remains uncommitted and not live-GPU-verified. See zeroshot-probe.md.
 
 
-Scheduler verification follow-up: the custom-MIG resolver passed12 local tests and actual allocated20GB MIG checks, including a memory-guarded CUDA tensor sum8.0. Both scheduler jobs completed with exit0:0; no GPU configuration/cgroups or unrelated jobs were changed. The SigLIP2 comparison remains the completed CPU result; no accuracy experiment was repeated. Current backend/data suite108 checks passed after integration; prior release totals are historical until final packaging is refreshed.
