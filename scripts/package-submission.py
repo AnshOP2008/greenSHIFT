@@ -21,7 +21,7 @@ def main():
             files.extend(p for p in folder.rglob("*") if p.is_file() and not any(part.startswith('research-v2') for part in p.parts) and p.suffix in {".pt", ".npz", ".json", ".txt", ".md", ".png", ".jpg"}
                          and not (p.parent.name in {"resnet18", "litter-v3-adapted"} and p.name == "best_model.pt"))
     files.extend(p for p in (ART / "greenshift-demo.webm", ART / "greenshift-walkthrough.webm") if p.exists())
-    files.extend(p for p in (ART / "phone-data-audit.json", ART / "phone-evaluation-plan-v1.json", ART / "phone-evaluation-plan-v2.json", ART / "phone-manifest-v1.json", ART / "phone-review-decisions-v1.json", ART / "phone-evaluation-v1.json", ART / "phone-evaluation-summary-v1.json", ART / "external-evaluation.json", ART / "external-evaluation-v2.json", ART / "provider-check.json", ART / "alert-context-live.json") if p.exists())
+    files.extend(p for p in (ART / "fresh25-comparison.json", ART / "fresh25-manifest.json", ART / "fresh25-protocol.json", ART / "siglip-feature-selection.json", ART / "phone-data-audit.json", ART / "phone-evaluation-plan-v1.json", ART / "phone-evaluation-plan-v2.json", ART / "phone-manifest-v1.json", ART / "phone-review-decisions-v1.json", ART / "phone-evaluation-v1.json", ART / "phone-evaluation-summary-v1.json", ART / "external-evaluation.json", ART / "external-evaluation-v2.json", ART / "provider-check.json", ART / "alert-context-live.json") if p.exists())
     destination = ART / "greenshift-submission-bundle.zip"
     manifest = []
     with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:

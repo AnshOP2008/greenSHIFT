@@ -75,3 +75,6 @@ Historical v2 (restricted research): see [measured v2 results and limits](resear
 
 
 Manual safety-route update: mixed-material items and special-care/unknown hazardous contents now have explicit user-selected guidance routes. They are not new learned classes and no hazard-detection accuracy is claimed. Both require clarification and local collection confirmation; special-care guidance does not route the item into ordinary dry waste. The existing six-class model and checkpoint remain unchanged. Focused tests and an actual390px Chromium manual-guidance journey passed. The national four-stream source was rechecked at the linked PIB release; individual material/collector acceptance remains unverified.
+
+
+A frozen SigLIP image-feature classifier improved reused development validation to0.757 macro-F1 but did not improve a new25-photo whole-original-phone cohort: both it and v3 scored15/25, while v3 had higher macro-F1 (0.603 vs0.546). No model was promoted or tuned from those outcomes. This very small cohort is now consumed, not a representative deployment benchmark. See fresh25-evaluation.md and siglip-feature-probe.md.
