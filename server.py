@@ -276,13 +276,20 @@ def environment(lat, lon):
     return cached(("environment", round(lat, 3), round(lon, 3)), 600, load)
 
 
+def overpass_elements(data):
+    """A partial/failed Overpass query is never a successful empty search."""
+    if not isinstance(data, dict) or data.get("remark") or not isinstance(data.get("elements"), list):
+        raise ValueError("Incomplete Overpass response")
+    return data["elements"]
+
+
 def disposal(lat, lon):
     def load():
         query = f'[out:json][timeout:8];nwr(around:5000,{lat},{lon})[amenity=recycling];out tags center 60;'
         try:
             data = fetch_json("https://overpass-api.de/api/interpreter", data=urlencode({"data": query}).encode(), timeout=11)
             points = []
-            for item in data.get("elements", [])[:60]:
+            for item in overpass_elements(data)[:60]:
                 tags = item.get("tags", {})
                 point = item.get("center", item)
                 plat, plon = point.get("lat"), point.get("lon")
@@ -308,7 +315,7 @@ def source_exploration(lat, lon):
         try:
             data = fetch_json("https://overpass-api.de/api/interpreter", data=urlencode({"data": query}).encode(), timeout=11)
             points = []
-            for item in data.get("elements", [])[:40]:
+            for item in overpass_elements(data)[:40]:
                 tags = item.get("tags", {})
                 point = item.get("center", item)
                 if point.get("lat") is None or point.get("lon") is None:
