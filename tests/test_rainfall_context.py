@@ -18,3 +18,10 @@ class RainfallContext(unittest.TestCase):
         self.assertEqual(result['past_rainfall_days'],1)
         self.assertEqual(result['past_rainfall_mm'],2)
         self.assertEqual(result['recent_dry_days'],0)
+
+
+    def test_malformed_daily_arrays_remain_unavailable(self):
+        for daily in (None,{}, {'time':None,'precipitation_sum':None},{'time':'2026-11-14','precipitation_sum':'4'}):
+            result=server.rainfall_context(daily,date(2026,11,14))
+            self.assertIsNone(result['next_7_days_rainfall_mm'])
+            self.assertEqual(result['past_rainfall_days'],0)

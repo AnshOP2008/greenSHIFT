@@ -86,3 +86,6 @@ Environmental display follow-up: a regression test verifies missing current-day 
 
 
 Backend rainfall summaries now require all seven unique valid UTC forecast days for next_7_days_rainfall_mm, and expose completeness/count metadata. Historical counts are restricted to available valid days in the preceding30 calendar days. Boolean, negative, nonfinite and duplicate-day observations do not become rainfall or dry days. Two new boundary tests and the updated real-handler forecast/past separation check passed; backend/data suite116 checks passed. This is data-integrity work, not forecast-skill validation.
+
+
+After the rainfall-integrity update, the full Chromium11-group core journey passed again with no page errors or horizontal overflow. A separate malformed-array boundary test confirms null/string daily arrays remain unavailable instead of failing the entire environmental API. The latest backend/data suite117 tests passed.

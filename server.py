@@ -236,8 +236,11 @@ def cached(key, ttl, loader):
 def rainfall_context(daily, today):
     """UTC calendar windows; missing/duplicate/invalid days never become zero."""
     daily = daily if isinstance(daily, dict) else {}
+    times, values = daily.get("time", []), daily.get("precipitation_sum", [])
+    if not isinstance(times, list) or not isinstance(values, list):
+        times, values = [], []
     groups = {}
-    for day, value in zip(daily.get("time", []), daily.get("precipitation_sum", [])):
+    for day, value in zip(times, values):
         try:
             parsed = datetime.strptime(day, "%Y-%m-%d").date()
             if parsed.isoformat() != day:
