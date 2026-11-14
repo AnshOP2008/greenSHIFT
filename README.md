@@ -23,7 +23,7 @@ Open **http://127.0.0.1:8787**. If that port is occupied, set `$env:PORT="8788"`
 |---|---|---|
 | Waste guidance | Manual material and contamination selection; sourced sorting routes; decision-receipt export; disposal confirmation | Core works without an ML model; local collector acceptance is not verified |
 | Image recognition | Upload/camera input; optional six-class local classifier; explicit unavailable fallback | Current v3:49/100 whole-original phone photos versus20% baseline on a restricted convenience sample; earlier crop holdout17/31. Suggestions require explicit verification |
-| Community | Photo-led report feed, expandable images, evidence, concerns, support, follows, in-app updates, public status timelines and credential-protected review desk | Persistent SQLite and HTTP-handler tests; anonymous browser identity, not verified residents |
+| Community | Photo-led report feed, expandable images, evidence, concerns, support, follows, in-app updates, public status timelines, confirmed owner withdrawal and credential-protected review desk | Persistent SQLite and HTTP-handler tests; anonymous browser identity, not verified residents |
 | Profile & activity | Private cookie-linked profile, UTC-daily challenges, levels, earned/locked badges, participation points, action history and JSON export | Persistent capped/deduplicated rewards; no cash value or measured impact; see [rules](docs/rewards-rules.md) |
 | Disposal options | Overpass lookup of mapped recycling points with source and retrieval time | Latest live Overpass call unavailable; official e-waste directory alternatives for Rajasthan/Tamil Nadu are clearly limited; no invented collection points |
 | Environment | Open-Meteo weather, CAMS modeled US AQI, rainfall history/forecast, GloFAS discharge | Live weather/CAMS/GloFAS/ERA5 verified in a dated Delhi run; see docs/live-providers.md |
@@ -43,7 +43,8 @@ See [docs/walkthrough.md](docs/walkthrough.md) for the judge-facing walkthrough.
 4. Open **Community** and create a report with a non-sensitive description and chosen coordinates.
 5. Support/follow the report and add evidence. A second browser profile creates a separate anonymous session for notification testing.
 6. Open **My progress** from navigation or the avatar to inspect challenges, earned milestones, points rules and **Privacy & data**. Rewards reflect recorded participation, with caps and duplicate guards; clearing history retains the minimal reward ledger.
-7. Open **Environment** and **Disposal nearby**. Live results require outbound network access; failures never generate substitute readings or locations.
+7. Under **Your community contributions**, withdraw an owned report if needed. Confirm the retention notice: this hides public content while preserving the private/protected record and earned points. See [withdrawal privacy scope](docs/report-withdrawal.md).
+8. Open **Environment** and **Disposal nearby**. Live results require outbound network access; failures never generate substitute readings or locations.
 
 ## Optional image model
 

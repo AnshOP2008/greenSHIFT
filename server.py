@@ -98,6 +98,8 @@ def init_db():
             previous_status TEXT NOT NULL, status TEXT NOT NULL,
             note TEXT NOT NULL, created_at TEXT NOT NULL);
         """)
+        if "withdrawn_at" not in {row[1] for row in db.execute("PRAGMA table_info(reports)")}:
+            db.execute("ALTER TABLE reports ADD COLUMN withdrawn_at TEXT")
         engagement.init_db(db)
         if "kind" not in {row[1] for row in db.execute("PRAGMA table_info(notifications)")}:
             db.execute("ALTER TABLE notifications ADD COLUMN kind TEXT NOT NULL DEFAULT 'update'")
@@ -153,11 +155,12 @@ def decode_image(value, optional=False):
     return raw
 
 
-def report_json(db, report_id, user_id):
+def report_json(db, report_id, user_id, *, protected=False):
     row = db.execute("SELECT * FROM reports WHERE id=?", (report_id,)).fetchone()
-    if row is None:
+    if row is None or (row["withdrawn_at"] and row["user_id"] != user_id and not protected):
         raise APIError("Report not found.", 404)
     item = dict(row)
+    item["withdrawn"] = item["withdrawn_at"] is not None
     item["mine"] = item.pop("user_id") == user_id
     item["category_label"] = CATEGORY_LABELS.get(item["category"], item["category"])
     item["votes"] = db.execute("SELECT COUNT(*) FROM votes WHERE report_id=?", (report_id,)).fetchone()[0]
@@ -473,19 +476,23 @@ class Handler(BaseHTTPRequestHandler):
                         "recognition": own("reward_events", "kind,points,created_at"),
                         "notifications": own("notifications", "id,report_id,message,created_at,is_read,kind"),
                         "preferences": preferences_json(db, uid),
-                        "reports": own("reports", "id,title,description,category,lat,lon,image,created_at,status,status_note"),
+                        "reports": own("reports", "id,title,description,category,lat,lon,image,created_at,status,status_note,withdrawn_at"),
                         "evidence": own("evidence", "id,report_id,description,image,created_at"),
                         "votes": own("votes", "report_id"), "follows": own("follows", "report_id")}
             if path == "/api/moderation":
                 self.require_moderator()
                 ids = db.execute("SELECT id FROM reports ORDER BY CASE WHEN status IN ('reported','under-review') THEN 0 ELSE 1 END, created_at DESC LIMIT 100").fetchall()
-                return {"reports": [report_json(db, row[0], uid) for row in ids],
+                return {"reports": [report_json(db, row[0], uid, protected=True) for row in ids],
                         "audit": [dict(row) for row in db.execute("SELECT * FROM moderation_audit ORDER BY created_at DESC, rowid DESC LIMIT 100")],
                         "scope": "Latest 100 reports and review decisions on this server. Reviews are not agency certification."}
             if path == "/api/preferences":
                 return preferences_json(db, uid)
+            if path == "/api/my-reports":
+                rows = db.execute("SELECT id,title,category,created_at,status,withdrawn_at FROM reports WHERE user_id=? ORDER BY created_at DESC", (uid,)).fetchall()
+                return {"reports": [{**dict(row), "mine": True, "withdrawn": row["withdrawn_at"] is not None,
+                                     "category_label": CATEGORY_LABELS.get(row["category"], row["category"])} for row in rows]}
             if path == "/api/reports":
-                ids = db.execute("SELECT id FROM reports ORDER BY created_at DESC LIMIT 100").fetchall()
+                ids = db.execute("SELECT id FROM reports WHERE withdrawn_at IS NULL ORDER BY created_at DESC LIMIT 100").fetchall()
                 return {"reports": [report_json(db, row[0], uid) for row in ids], "scope": "Reports on this prototype server only; anonymous sessions are not verified residents."}
             if path == "/api/notifications":
                 items = [dict(x) for x in db.execute("SELECT id,report_id,message,created_at,is_read AS read,kind FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 100", (uid,))]
@@ -584,11 +591,30 @@ class Handler(BaseHTTPRequestHandler):
                 key = "report:"+timestamp[:10]+":"+engagement.fingerprint(title, desc, category, lat, lon, image)
                 reward = engagement.award(db, uid, "report", key, timestamp)
                 return {"report": report_json(db, rid, uid), "reward": reward}
-            match = re.fullmatch(r"/api/reports/([a-f0-9]{24})/(vote|follow|evidence|status)", path)
+            match = re.fullmatch(r"/api/reports/([a-f0-9]{24})/(vote|follow|evidence|status|withdraw)", path)
             if match:
                 rid, action = match.groups()
+                db.execute("BEGIN IMMEDIATE")
+                if action == "status":
+                    self.require_moderator()
+                if action == "withdraw":
+                    owner = db.execute("SELECT user_id,withdrawn_at FROM reports WHERE id=?", (rid,)).fetchone()
+                    if owner is None or owner["user_id"] != uid:
+                        raise APIError("Report not found.", 404)
+                    if data.get("confirmation") != "WITHDRAW THIS REPORT":
+                        raise APIError("Confirm with WITHDRAW THIS REPORT to withdraw this report.")
+                    if owner["withdrawn_at"] is None:
+                        timestamp = now()
+                        db.execute("UPDATE reports SET withdrawn_at=? WHERE id=?", (timestamp, rid))
+                        message = "A report was withdrawn by its owner and is no longer publicly available."
+                        db.execute("UPDATE notifications SET message=? WHERE report_id=?", (message, rid))
+                        for follower in db.execute("SELECT user_id FROM follows WHERE report_id=? AND user_id!=?", (rid, uid)).fetchall():
+                            db.execute("INSERT INTO notifications(id,user_id,report_id,message,created_at,kind) VALUES(?,?,?,?,?,?)", (secrets.token_hex(12), follower[0], rid, message, timestamp, "withdrawal"))
+                    return {"report": report_json(db, rid, uid), "ok": True}
                 reward = {"points": 0, "reason": "not-rewarded"}
-                old = report_json(db, rid, uid)
+                old = report_json(db, rid, uid, protected=action == "status")
+                if old["withdrawn"]:
+                    raise APIError("Withdrawn reports cannot be changed.", 409)
                 if action in {"vote", "follow"}:
                     table = "votes" if action == "vote" else "follows"
                     exists = db.execute(f"SELECT 1 FROM {table} WHERE report_id=? AND user_id=?", (rid, uid)).fetchone()

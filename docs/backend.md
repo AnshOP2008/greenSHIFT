@@ -31,6 +31,8 @@ Render report text as text, never unsanitized HTML.
 |---|---|---|
 | GET | `/api/health` | Server health and local-prototype label |
 | GET | `/api/session` | Anonymous public identity alias |
+| GET | `/api/my-reports` | Own report summaries, including withdrawn records; no images/coordinates/evidence payload |
+| POST | `/api/reports/{id}/withdraw` | Confirmed owner-only public withdrawal; original storage/rewards retained |
 | GET/POST | `/api/reports` | List latest 100 reports / create report |
 | POST | `/api/reports/{id}/vote` | Toggle one vote per browser session |
 | POST | `/api/reports/{id}/follow` | Toggle follow |

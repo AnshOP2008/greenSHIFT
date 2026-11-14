@@ -98,6 +98,11 @@ def main():
             assert after['recognition']==exported['recognition']
             assert call('/api/progress')['total_points']==6
             checks.append('packaged privacy export/confirmed clearing preserves owned contributions')
+            assert call('/api/reports/'+report['id']+'/withdraw',{'confirmation':'WITHDRAW THIS REPORT'})['report']['withdrawn']
+            assert call('/api/reports')['reports']==[]
+            assert call('/api/my-reports')['reports'][0]['withdrawn']
+            assert call('/api/progress')['total_points']==6
+            checks.append('packaged owner withdrawal removes public report while retaining private ownership and rewards')
             # Exercise the actual extracted JS/CSS, not only HTTP contracts.
             from playwright.sync_api import sync_playwright, expect
             browser_errors=[]

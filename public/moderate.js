@@ -30,6 +30,7 @@
       const evidence = element('details'); evidence.append(element('summary', `Review ${r.evidence.length} evidence additions`));
       for (const item of r.evidence) { const block = element('div', undefined, 'evidence'); block.append(element('p', item.description), element('p', item.created_at, 'metadata')); photo(block, item.image); evidence.append(block); }
       card.append(evidence);
+      if(r.withdrawn){card.append(element('p','Withdrawn by the author. Retained for protected review; public content and status changes are unavailable.'));$('reports').append(card);continue;}
       const form = element('form'), label = element('label', 'Review decision'), select = element('select');
       select.setAttribute('aria-label', `Review decision for ${r.title}`);
       for (const status of statuses) {const option = element('option', status); option.value = status; select.append(option);} select.value = r.status; label.append(select);

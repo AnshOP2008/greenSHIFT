@@ -36,3 +36,13 @@ test('profile distinguishes history and private recognition and never invents id
   assert.match(html,/profile-privacy/);
   assert.ok(!html.includes('<img onerror'));
 });
+test('owned report controls escape content, distinguish unavailable, and cannot withdraw twice',()=>{
+  const unavailable=ui.contributions({esc,state:{myReports:null}});
+  assert.match(unavailable,/could not load/);
+  const html=ui.contributions({esc,state:{myReports:[{id:'owned1',title:'<script>private</script>',category:'dumping',status:'reported',withdrawn:false},{id:'owned2',title:'Withdrawn report',category:'pollution',withdrawn:true}]}});
+  assert.ok(!html.includes('<script>'));
+  assert.match(html,/data-id="owned1"/);
+  assert.doesNotMatch(html,/data-id="owned2"/);
+  assert.match(html,/not permanent deletion/);
+  assert.match(html,/Earned points remain/);
+});

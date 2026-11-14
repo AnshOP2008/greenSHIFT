@@ -13,3 +13,5 @@ nav a,.workspace-label,.prototype{color:var(--muted)}.badge.amber{color:#795b21}
 nav a:focus-visible,.btn:focus-visible,.text-button:focus-visible{outline-color:#527b34}
 [data-theme=dark] :focus-visible{outline-color:#d4ed95}
 @media(max-width:600px){.challenge-item .btn{min-height:40px}}
+
+.owner-report{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-top:1px solid var(--border)}.owner-report>div{min-width:0}.owner-report h3{font-size:14px;overflow-wrap:anywhere}.owner-report p{font-size:11px;color:var(--muted);margin:7px 0 0}.owner-report .btn{flex-shrink:0}.manage-report{display:inline-block;margin-left:18px}@media(max-width:600px){.owner-report{align-items:flex-start;flex-direction:column}.owner-report .btn{min-height:42px}.manage-report{margin-left:12px}}

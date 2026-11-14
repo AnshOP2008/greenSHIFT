@@ -22,7 +22,7 @@ A bounded Commons audit did not yield a balanced new benchmark. A prospective Bo
 
 ## Verification and delivery
 
-Current software checks:137 passing (84 Python API/data/privacy/rewards,31 ML/data/probe guards,22 JavaScript). Real Chromium covered11 journey groups, plus eight community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
+Current software checks:150 passing (96 Python API/data/privacy/rewards,31 ML/data/probe guards,23 JavaScript). Real Chromium covered11 journey groups, plus eleven community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
 
 A release verifier extracts the actual packaged source and selected weights, starts an isolated server, performs real inference, manual guidance, reports and confirmed private-history clearing. Its SHA-bound sidecar is artifacts/release-verification.json. It uses already installed declared ML dependencies; a clean dependency installation and public deployment are not established by it.
 
@@ -36,3 +36,6 @@ The Devpost story, required-field answers, gallery, icon/thumbnail, captioned ac
 - Team identities, eligibility/consent, judge-accessible delivery and explicit publication/submission authorization.
 
 No public deployment, paid service, source upload, contact to authorities/others, or hackathon submission has occurred. The full goal remains active. Historical checkpoint prose is preserved separately in artifacts/progress-history-before-consolidation.md; run/evaluation artifacts are authoritative.
+
+
+Further improvement: owner withdrawal, notification redaction and a summary-only private report endpoint now close a public-content privacy gap. Feed refresh preserves filters. A separately pinned SigLIP2 development comparison is prepared with scheduler/storage/resource guards and pure tests, but has not downloaded weights or run inference. Fresh remote access requires secure interactive authentication; no password is stored in commands or project files. See report-withdrawal.md and zeroshot-probe.md.

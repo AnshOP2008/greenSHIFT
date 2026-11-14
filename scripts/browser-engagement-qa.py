@@ -60,6 +60,7 @@ def run():
                     return ctx.request.get(url+'/api/progress').json()['total_points']
                 def shot(name):
                     expect(page.locator('#toast')).not_to_have_class('show', timeout=6000)
+                    expect(page.locator('#toast')).to_have_css('opacity','0')
                     page.evaluate('window.scrollTo(0,0)')
                     page.screenshot(path=str(OUT/(name+'.png')),full_page=True)
                     if name in ('desktop-feed', 'desktop-profile'):
@@ -136,6 +137,13 @@ def run():
                 page.goto(url+'/#community')
                 page.reload()
                 expect(page.locator('.report-card')).to_contain_text('resolved')
+                page.locator('#report-search').fill('DEMO')
+                page.locator('#report-sort').select_option('votes')
+                page.locator('[data-action="refresh-community"]').click()
+                expect(page.locator('#report-search')).to_have_value('DEMO')
+                expect(page.locator('#report-sort')).to_have_value('votes')
+                expect(page.locator('.report-card')).to_be_visible()
+                checks.append('explicit feed refresh retains search and sort selections')
                 page.locator('.report-details summary').click()
                 expect(page.locator('.status-history article')).to_have_count(5)
                 shot('desktop-feed')
@@ -179,6 +187,30 @@ def run():
                 shot('desktop-dark-profile')
                 other_page.goto(url+'/#profile')
                 expect(other_page.locator('.progress-card')).to_contain_text('3 XP')
+                page.locator('#theme-toggle').click()
+                page.set_viewport_size({'width':390,'height':844})
+                page.locator('[data-action="withdraw"]').click()
+                expect(page.locator('#modal-content')).to_contain_text('not permanently delete')
+                page.locator('#withdraw-form button').click()
+                assert not context.request.get(url+'/api/my-reports').json()['reports'][0]['withdrawn']
+                shot('mobile-withdrawal-confirmation')
+                page.locator('#withdraw-confirm').check()
+                page.locator('#withdraw-form button').click()
+                expect(page.locator('.owner-reports')).to_contain_text('PRIVATE RECORD RETAINED')
+                assert progress()==20
+                assert context.request.get(url+'/api/reports').json()['reports']==[]
+                assert other.request.get(url+'/api/reports').json()['reports']==[]
+                assert other.request.get(url+'/api/my-reports').json()['reports']==[]
+                assert context.request.get(url+'/api/privacy/export').json()['reports'][0]['withdrawn_at']
+                for item in other.request.get(url+'/api/notifications').json()['notifications']:
+                    assert 'DEMO: synthetic drain illustration' not in item['message']
+                checks.append('confirmed owner UI withdrawal hides public content, retains private record/XP and redacts follower notifications')
+                page.goto(url+'/moderate.html')
+                page.locator('#token').fill(token)
+                page.locator('#login button').click()
+                expect(page.locator('#reports')).to_contain_text('Withdrawn by the author')
+                assert page.locator('#reports form').count()==0
+                checks.append('protected moderator sees retained withdrawn record without status-edit form')
                 assert not errors, errors
                 assert not overflow, overflow
                 checks.append('desktop/mobile feed/profile screenshots; no horizontal overflow or page errors')
