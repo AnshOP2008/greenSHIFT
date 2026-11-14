@@ -22,7 +22,7 @@ A bounded Commons audit did not yield a balanced new benchmark. A prospective Bo
 
 ## Verification and delivery
 
-Current software checks:167 passing (113 Python API/data/privacy/rewards,31 ML/data/probe guards,23 JavaScript). Real Chromium covered11 journey groups, plus eleven community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
+Current software checks:172 passing (117 Python API/data/privacy/rewards,31 ML/data/probe guards,24 JavaScript). Real Chromium covered11 journey groups, plus eleven community/profile journey groups, sanitized-upload actual model and official-alert checks, at desktop and responsive mobile widths. No uncaught page errors or horizontal overflow were found in these scoped checks; physical devices/camera/GPS and full accessibility conformance remain unverified.
 
 A release verifier extracts the actual packaged source and selected weights, starts an isolated server, performs real inference, manual guidance, reports and confirmed private-history clearing. Its SHA-bound sidecar is artifacts/release-verification.json. It uses already installed declared ML dependencies; a clean dependency installation and public deployment are not established by it.
 

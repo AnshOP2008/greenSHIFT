@@ -9,7 +9,7 @@ Nothing has been published, uploaded to an external repository or submitted. The
 - Current captioned demo: `artifacts/greenshift-demo.webm`. It demonstrates real selected-model inference, explicit material verification, guidance receipt, simulated self-report, fictional photo-led community, private XP/profile, moderation, in-app updates and bounded water information. It includes current100-photo evaluation limits. Captions are recording overlays; demonstration content is labelled.
 - Current community/profile gallery: `artifacts/browser-engagement-qa/gallery-desktop-feed.png` and `gallery-desktop-profile.png`. Full-page, dark and320/390px screenshots remain beside them. Original icon/thumbnail are under `artifacts/gallery`.
 - Story: `docs/submission.md`. Full walkthrough: `docs/walkthrough.md`. Real inspected form fields and deadline: `docs/requirements.md`.
-- Verification:167 software checks (113 backend/data/privacy/rewards,31 ML/data guards,23 JavaScript),11 full Chromium journey groups,11 participation/privacy groups and actual-model desktop/mobile checks. `artifacts/release-verification.json` binds extracted-copy API/browser checks to the final bundle SHA256; verify the hash before sharing.
+- Verification:172 software checks (117 backend/data/privacy/rewards,31 ML/data guards,24 JavaScript),11 full Chromium journey groups,11 participation/privacy groups and actual-model desktop/mobile checks. `artifacts/release-verification.json` binds extracted-copy API/browser checks to the final bundle SHA256; verify the hash before sharing.
 
 ## Material limits to preserve
 
