@@ -22,7 +22,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.error import URLError
 from urllib.parse import parse_qs, quote, urlencode, urlparse
@@ -233,6 +233,31 @@ def cached(key, ttl, loader):
     return value
 
 
+def rainfall_context(daily, today):
+    """UTC calendar windows; missing/duplicate/invalid days never become zero."""
+    daily = daily if isinstance(daily, dict) else {}
+    groups = {}
+    for day, value in zip(daily.get("time", []), daily.get("precipitation_sum", [])):
+        try:
+            parsed = datetime.strptime(day, "%Y-%m-%d").date()
+            if parsed.isoformat() != day:
+                continue
+        except (ValueError, TypeError):
+            continue
+        groups.setdefault(parsed, []).append(value)
+    valid = {day: values[0] for day, values in groups.items() if len(values) == 1
+             and type(values[0]) in (int, float) and math.isfinite(values[0]) and values[0] >= 0}
+    past = [value for day, value in valid.items() if today-timedelta(days=30) <= day < today]
+    forecast = [valid.get(today+timedelta(days=i)) for i in range(7)]
+    complete = all(value is not None for value in forecast)
+    return {"past_rainfall_days": len(past), "past_rainfall_mm": round(sum(past), 1) if past else None,
+            "next_7_days_rainfall_mm": round(sum(forecast), 1) if complete else None,
+            "forecast_rainfall_days": sum(value is not None for value in forecast),
+            "forecast_rainfall_complete": complete,
+            "recent_dry_days": sum(value < 1 for value in past),
+            "dry_day_definition": "Count among available valid UTC days in the past30 calendar days; missing days are excluded, not zero. Not a drought classification."}
+
+
 def environment(lat, lon):
     def load():
         common = {"latitude": lat, "longitude": lon, "timezone": "UTC"}
@@ -260,13 +285,7 @@ def environment(lat, lon):
             "message": "Rainfall totals are descriptive model context. No local climatology, flood threshold, or validated drought predictor is available."}
         if weather["available"]:
             daily = weather["data"].get("daily", {})
-            today = datetime.now(timezone.utc).date().isoformat()
-            rows = list(zip(daily.get("time", []), daily.get("precipitation_sum", [])))
-            past = [(day, value) for day, value in rows if day < today and isinstance(value, (int, float))]
-            future = [(day, value) for day, value in rows if day >= today and isinstance(value, (int, float))]
-            indicators.update({"past_rainfall_days": len(past), "past_rainfall_mm": round(sum(v for _, v in past), 1) if past else None,
-                "next_7_days_rainfall_mm": round(sum(v for _, v in future[:7]), 1) if future else None,
-                "recent_dry_days": sum(v < 1 for _, v in past), "dry_day_definition": "Modeled daily precipitation below 1 mm; descriptive count, not a drought classification."})
+            indicators.update(rainfall_context(daily, datetime.now(timezone.utc).date()))
         return {"lat": lat, "lon": lon, "weather": weather, "air": air, "river": river, "indicators": indicators,
             "air_quality_basis": "CAMS model estimates via Open-Meteo; US AQI scale, not an Indian CPCB ground-station reading.",
             "attribution": {"status": "exploratory", "message": "Wind and pollutant patterns are context, not proof of an emission source. No causal attribution model is validated."},

@@ -229,11 +229,13 @@ class APITest(unittest.TestCase):
         self.assertEqual(data["points"], [])
 
     def test_environment_totals_keep_forecast_and_past_separate(self):
-        yesterday = "2000-01-01"
-        tomorrow = "2100-01-01"
+        from datetime import datetime, timezone, timedelta
+        today = datetime.now(timezone.utc).date()
+        yesterday = (today-timedelta(days=1)).isoformat()
+        forecast = [(today+timedelta(days=i)).isoformat() for i in range(7)]
         def upstream(url, **kwargs):
             if "forecast?" in url:
-                return {"daily": {"time": [yesterday, tomorrow], "precipitation_sum": [2, 7]}}
+                return {"daily": {"time": [yesterday]+forecast, "precipitation_sum": [2]+[1]*7}}
             return {"daily": {}}
         with patch("server.fetch_json", side_effect=upstream):
             _, data = self.call("/api/environment?lat=25.6&lon=85.1")

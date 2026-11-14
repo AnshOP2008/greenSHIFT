@@ -83,3 +83,6 @@ Core-only extracted setup verification: `python scripts/verify-core-release.py` 
 
 
 Environmental display follow-up: a regression test verifies missing current-day precipitation cannot borrow tomorrow’s value for Rainfall today. Non-finite, nonnumeric, negative and duplicate-date rainfall values are rendered unavailable. This targeted renderer fix does not validate forecast accuracy or establish complete-window backend rainfall statistics.
+
+
+Backend rainfall summaries now require all seven unique valid UTC forecast days for next_7_days_rainfall_mm, and expose completeness/count metadata. Historical counts are restricted to available valid days in the preceding30 calendar days. Boolean, negative, nonfinite and duplicate-day observations do not become rainfall or dry days. Two new boundary tests and the updated real-handler forecast/past separation check passed; backend/data suite116 checks passed. This is data-integrity work, not forecast-skill validation.
