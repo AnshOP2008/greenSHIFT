@@ -77,3 +77,6 @@ Owner-report withdrawal now requires explicit browser confirmation, hides the pu
 
 
 Release reconciliation:113 Python backend/data tests,31 ML/data tests and23 JavaScript tests pass (167 total). Additional coverage includes custom-MIG allocation guards, partial Overpass response rejection and explicit manual mixed/special-care routes. Real390px Chromium exercised both new manual routes. The completed SigLIP2 development comparison and live scheduler/CUDA checks are documented separately; neither changes deployed model accuracy.
+
+
+Core-only extracted setup verification: `python scripts/verify-core-release.py` starts the source archive with Python -S (third-party site packages disabled), isolated SQLite and ML disabled. Actual HTTP checks passed for startup, battery/mixed/special-care guidance, empty community, a persisted simulated disposal/reward, and private-history clearing with reward retention. Its source-SHA-bound record is artifacts/core-release-verification.json. This establishes the standard-library core route, not a clean ML installation or public hosting.
