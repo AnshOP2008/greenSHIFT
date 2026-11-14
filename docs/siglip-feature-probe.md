@@ -1,0 +1,7 @@
+# Frozen SigLIP2 image features — development result
+
+A scheduled server CPU job completed in50seconds with two threads and an8GiB reservation. The pinned Google SigLIP2 image encoder extracted features for89 training and29 validation TACO images. Eight predefined small classifiers reused the earlier frozen-feature protocol. Balanced logistic regression with C=100 selected on development validation scored23/29 correct (79.31%), macro-F1 over represented classes0.7570494864612511, versus v3's0.6735714285714286 on the same cohort.
+
+This is adaptive development on a repeatedly used validation set. It is not independent phone-photo accuracy and does not authorize app promotion. No Bower or final TACO test inference occurred. Selected numeric coefficients, feature records, candidate confusion matrices, package versions and pinned weight hashes are preserved in models/siglip-feature-probe-v1. artifacts/siglip-feature-selection.json freezes their hashes before any new final evaluation. The existing app model remains unchanged.
+
+The protocol's inherited revisionResolution text mentions API resolution; this run actually hard-pinned the full revision in source. resolved-backbone.json records75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2. Preserve original records rather than rewriting that descriptive field. Attribution and Apache-2.0 backbone source are documented in zeroshot-probe.md. No published upstream accuracy is used as our result.
