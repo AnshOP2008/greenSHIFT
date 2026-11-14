@@ -165,3 +165,8 @@ privacy, moderator authorization, invalid images/coordinates, cross-origin
 mutations, limits, unavailable providers, and past-versus-forecast totals.
 
 The earlier executor socket-denial record is historical. Real Chromium socket-based journeys and live provider retrieval were subsequently verified; see docs/browser-qa.md and docs/live-providers.md. In-memory tests alone still do not prove provider availability. Current Overpass failures remain explicit.
+
+
+## Private live backups
+
+`scripts/backup-database.py --source data/greenshift.sqlite3 --output data/backups/greenshift-snapshot.sqlite3` uses SQLite’s online backup API, verifies integrity, closes connections and refuses to overwrite an existing destination. Choose a fresh neutral destination each time. A disposable WAL-mode test verified independent reopening and that later source writes do not alter the snapshot. Backups contain private images, locations and session ownership; keep them under excluded private storage and never publish them. Restore into a separate isolated environment first; this helper does not replace a production retention, encryption or disaster-recovery policy.
