@@ -385,7 +385,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         if getattr(self, "new_cookie", None):
-            self.send_header("Set-Cookie", f"greenshift_session={self.new_cookie}; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000")
+            secure = "; Secure" if os.environ.get("GREENSHIFT_SECURE_COOKIE") == "1" else ""
+            self.send_header("Set-Cookie", f"greenshift_session={self.new_cookie}; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000{secure}")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)

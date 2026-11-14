@@ -30,3 +30,6 @@ Official alert context update: selected points can be compared with supported ge
 ## Extracted-release verification
 
 Install optional `requirements-qa.txt` and Chromium, then run `python scripts/verify-release.py` after packaging. It extracts the bundle’s selected weights and nested source archive into a temporary directory, serves that copy with isolated SQLite, verifies checkpoint-bound metrics, real inference, manual guidance, reports, participation rules/ledger and confirmed private-history clearing. Real Chromium renders the extracted profile/rules dialog and320px layout. It then records the bundle SHA-256 in `artifacts/release-verification.json`. The report is a sidecar to avoid a self-referential archive hash. Existing declared ML dependencies are used; this does not establish a clean dependency installation, public hosting, production identity or environmental impact.
+
+
+For a reviewed HTTPS deployment, set GREENSHIFT_SECURE_COOKIE=1 to mark new session cookies Secure while preserving HttpOnly and SameSite=Strict. It defaults off for local HTTP. This switch does not implement TLS, verified identity, a reverse proxy or production hosting. Forwarded request headers do not automatically enable it. A response-header test covers both configured modes; actual public HTTPS operation remains unverified.
