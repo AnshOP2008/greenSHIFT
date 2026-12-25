@@ -17,6 +17,18 @@ python server.py
 
 Open **http://127.0.0.1:8787**. If that port is occupied, set `$env:PORT="8788"` first. Stop with Ctrl+C. Data persists in `data/greenshift.sqlite3`; do not share that directory with the submission source.
 
+To set up everything on Windows, including the image model, run this once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
+```
+
+Then start the app with the model enabled:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1
+```
+
 ## What works / what remains
 
 | Component | Implemented behavior | Verification / limitation |
